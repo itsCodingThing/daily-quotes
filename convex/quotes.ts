@@ -129,25 +129,29 @@ export const createQuote = mutation({
 		tags: v.optional(v.array(v.string())),
 	},
 	handler: async (ctx, args) => {
-		// Validate category exists
+		const metadata = await ctx.db.query("metadata").first();
+		if (!metadata) {
+			throw new Error(`Metadata does not exist`);
+		}
+
 		const category = await ctx.db
 			.query("categories")
-			.withIndex("by_name", (q) => q.eq("name", args.category as string))
+			.withIndex("by_name", (q) => q.eq("name", args.category))
 			.first();
-
 		if (!category) {
 			throw new Error(`Category "${args.category}" does not exist`);
 		}
 
-		const now = Date.now();
+		const totalQuotes = metadata.totalQuotes + 1;
+
 		const quoteId = await ctx.db.insert("quotes", {
 			...args,
-			createdAt: now,
-			updatedAt: now,
+			randomness: totalQuotes.toString(),
 		});
-
-		// Update category quote count
-		await ctx.db.patch(category._id, {
+		await ctx.db.patch("metadata", metadata._id, {
+			totalQuotes: totalQuotes,
+		});
+		await ctx.db.patch("categories", category._id, {
 			quoteCount: category.quoteCount + 1,
 		});
 

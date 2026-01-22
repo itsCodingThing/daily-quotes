@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { api } from "@/convex/_generated/api";
-import { convex } from "@/lib/convex-provider";
+import { fetchMutation } from "convex/nextjs";
 
 const quoteSchema = z.object({
 	content: z.string().min(1, "Content is required"),
@@ -13,27 +13,23 @@ const quoteSchema = z.object({
 	tags: z.string().optional(),
 });
 
-export async function createQuote(formData: FormData) {
-	const content = formData.get("content") as string;
-	const author = formData.get("author") as string;
-	const category = formData.get("category") as string;
-	const tags = formData.get("tags") as string;
-
-	const validation = quoteSchema.safeParse({
-		content,
-		author,
-		category,
-		tags,
-	});
+export async function createQuote(
+	prevState: { error: string | null },
+	formData: FormData,
+) {
+	const validation = quoteSchema.safeParse(
+		Object.fromEntries(formData.entries()),
+	);
 
 	if (!validation.success) {
-		const fieldErrors = validation.error.flatten().fieldErrors;
+		const fieldErrors = z.flattenError(validation.error);
 		const errorMessage = Object.values(fieldErrors).flat().join(", ");
-		throw new Error(errorMessage);
+		return { error: errorMessage };
 	}
 
 	try {
-		const { content, author, category, tags } = validation.data;
+		console.log(validation.data);
+		const { tags } = validation.data;
 
 		const tagsArray = tags
 			? tags
@@ -42,17 +38,16 @@ export async function createQuote(formData: FormData) {
 					.filter((tag) => tag.length > 0)
 			: [];
 
-		await convex.mutation(api.quotes.createQuote, {
-			content,
-			author,
-			category,
+		await fetchMutation(api.quotes.createQuote, {
+			...validation.data,
 			tags: tagsArray.length > 0 ? tagsArray : undefined,
 		});
 
 		revalidatePath("/admin/quotes");
-		redirect("/admin/quotes");
+
+		return { error: null };
 	} catch (err) {
 		console.log(err);
-		throw new Error("Failed to create quote");
+		return { error: "Failed to create quote" };
 	}
 }

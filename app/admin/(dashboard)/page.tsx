@@ -83,13 +83,12 @@ export default async function AdminDashboard() {
 				</div>
 			</div>
 
-			{/* Quick Actions */}
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 				<div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
 					<h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
 						Quick Actions
 					</h3>
-					<div className="space-y-3">
+					<div className="flex gap-1 flex-col md:flex-row items-center justify-between">
 						<a
 							href="/admin/quotes/add"
 							className="block w-full text-left px-4 py-3 bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-gray-100 text-white dark:text-gray-900 rounded-lg transition-colors"

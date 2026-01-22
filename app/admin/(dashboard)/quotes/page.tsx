@@ -150,7 +150,7 @@ export default async function AdminQuotesPage() {
 									</td>
 									<td className="p-4">
 										<p className="text-sm text-gray-500 dark:text-gray-400">
-											{new Date(quote.createdAt).toLocaleDateString()}
+											{new Date(quote._creationTime).toLocaleDateString()}
 										</p>
 									</td>
 									<td className="p-4">
