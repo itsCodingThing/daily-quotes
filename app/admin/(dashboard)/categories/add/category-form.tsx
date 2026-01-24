@@ -3,7 +3,6 @@
 import { cn } from "@/lib/utils";
 import { useActionState, useState } from "react";
 import { createCategory } from "./actions";
-import { i } from "framer-motion/client";
 
 const CATEGORY_COLORS = [
 	"bg-blue-500 from-blue-400 to-blue-600",

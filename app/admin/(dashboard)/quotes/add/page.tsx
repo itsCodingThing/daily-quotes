@@ -22,8 +22,8 @@ export default function NewQuotePage() {
 					<p className="text-gray-600 dark:text-gray-400">
 						Add a new quote to your collection
 					</p>
-					<AddQuoteForm />
 				</div>
+				<AddQuoteForm />
 			</div>
 		</div>
 	);
