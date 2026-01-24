@@ -7,6 +7,14 @@ import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
 import { useRouter } from "next/navigation";
 import Dialog from "@/components/dialog";
+import {
+	Card,
+	CardContent,
+	CardDescription,
+	CardHeader,
+	CardTitle,
+} from "@/components/card";
+import { Button } from "@/components/button";
 
 interface CategoryActionsProps {
 	categoryId: Id<"categories">;
@@ -61,8 +69,32 @@ export default function CategoryActions({
 				onClose={() => {
 					setIsOpen(false);
 				}}
+				showCloseButton={false}
+				closeOnOverlayClick={false}
 			>
-				delete
+				<Card>
+					<CardHeader>
+						<CardTitle>Delete category</CardTitle>
+						<CardDescription>
+							are you sure you want to delete it
+						</CardDescription>
+					</CardHeader>
+					<CardContent>
+						<div className="flex justify-end gap-2">
+							<Button
+								size="sm"
+								onClick={() => {
+									setIsOpen(false);
+								}}
+							>
+								Close
+							</Button>
+							<Button variant="destructive" size="sm">
+								Delete
+							</Button>
+						</div>
+					</CardContent>
+				</Card>
 			</Dialog>
 		</div>
 	);
