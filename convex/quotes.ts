@@ -50,7 +50,7 @@ export const searchQuotes = query({
 	},
 });
 
-// Get random quote
+// Get random quote by category
 export const getRandomQuoteByCategory = query({
 	args: { category: v.string() },
 	handler: async (ctx, args) => {
@@ -69,6 +69,21 @@ export const getRandomQuoteByCategory = query({
 			.query("quotes")
 			.withIndex("by_category_randomness", (q) =>
 				q.eq("category", category).eq("randomness", randomness.toString()),
+			)
+			.first();
+
+		return quote;
+	},
+});
+
+// Get random quote
+export const getRandomQuote = query({
+	args: { randomness: v.number() },
+	handler: async (ctx, args) => {
+		const quote = await ctx.db
+			.query("quotes")
+			.withIndex("by_randomness", (q) =>
+				q.eq("randomness", args.randomness.toString()),
 			)
 			.first();
 

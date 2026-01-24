@@ -9,6 +9,7 @@
  */
 
 import type * as categories from "../categories.js";
+import type * as metadata from "../metadata.js";
 import type * as quotes from "../quotes.js";
 import type * as stats from "../stats.js";
 import type * as tags from "../tags.js";
@@ -21,6 +22,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   categories: typeof categories;
+  metadata: typeof metadata;
   quotes: typeof quotes;
   stats: typeof stats;
   tags: typeof tags;
