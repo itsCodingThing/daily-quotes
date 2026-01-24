@@ -1,4 +1,7 @@
+import { api } from "@/convex/_generated/api";
+import { getRandomIntInclusive } from "@/lib/utils";
 import { zValidator } from "@hono/zod-validator";
+import { fetchQuery } from "convex/nextjs";
 import { Hono } from "hono";
 import { bearerAuth } from "hono/bearer-auth";
 import { except } from "hono/combine";
@@ -17,11 +20,14 @@ server.get(
 			category: z.string().default(""),
 		}),
 	),
-	(c) => {
-		const query = c.req.valid("query");
+	async (c) => {
+		const metadata = await fetchQuery(api.metadata.getMetadata);
+		const quote = await fetchQuery(api.quotes.getRandomQuote, {
+			randomness: getRandomIntInclusive(1, metadata?.totalQuotes ?? 10),
+		});
 
 		return c.json({
-			message: query,
+			data: quote,
 		});
 	},
 );
