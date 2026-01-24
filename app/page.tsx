@@ -2,8 +2,8 @@ import z from "zod";
 import { fetchQuery } from "convex/nextjs";
 import { GithubIcon } from "@/components/icons";
 import QuoteCard from "./quote-card";
-import CategoryModal from "./category-modal";
 import { api } from "@/convex/_generated/api";
+import { getRandomIntInclusive } from "@/lib/utils";
 
 const searchParamsSchema = z.object({
 	category: z.string().default(""),
@@ -12,16 +12,21 @@ const searchParamsSchema = z.object({
 export default async function QuotePage(props: PageProps<"/">) {
 	const searchParams = await props.searchParams;
 	const params = await searchParamsSchema.parseAsync(searchParams);
+	const metadata = await fetchQuery(api.metadata.getMetadata);
 
-	const quote = await fetchQuery(api.quotes.getRandomQuoteByCategory, {
-		category: params.category,
-	});
-
-	console.log(quote);
+	let quote;
+	if (params.category.length > 0) {
+		quote = await fetchQuery(api.quotes.getRandomQuoteByCategory, {
+			category: params.category,
+		});
+	} else {
+		quote = await fetchQuery(api.quotes.getRandomQuote, {
+			randomness: getRandomIntInclusive(1, metadata?.totalQuotes ?? 100),
+		});
+	}
 
 	return (
 		<div className="py-16 px-4 min-h-screen bg-gradient-to-br from-white via-gray-50 dark:from-gray-900 dark:via-gray-800 to-slate-50 dark:to-slate-900">
-			{/* <CategoryModal /> */}
 			<div className="max-w-4xl mx-auto space-y-8">
 				{quote ? (
 					<QuoteCard
