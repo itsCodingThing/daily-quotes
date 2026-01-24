@@ -9,7 +9,9 @@ export default function AddCategoryPage() {
 			<p className="text-gray-600 dark:text-gray-400">
 				Create a new quote category
 			</p>
-			<AddCategoryForm />
+			<div className="md:px-52">
+				<AddCategoryForm />
+			</div>
 		</div>
 	);
 }

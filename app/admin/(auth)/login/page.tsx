@@ -8,6 +8,28 @@ async function isAuthenticated(): Promise<boolean> {
 	return cookieStore.get("admin_auth")?.value === "true";
 }
 
+async function login(formData: FormData) {
+	const password = formData.get("password") as string;
+
+	// Hardcoded authentication
+	if (password === "admin123") {
+		// Set secure cookie
+		const cookieStore = await cookies();
+		cookieStore.set("admin_auth", "true", {
+			httpOnly: true,
+			secure: process.env.NODE_ENV === "production",
+			sameSite: "lax",
+			maxAge: 60 * 60 * 24, // 24 hours
+			path: "/",
+		});
+
+		redirect("/admin");
+	} else {
+		// Redirect back with error
+		redirect("/admin/login?error=invalid");
+	}
+}
+
 export default async function AdminLoginPage() {
 	if (await isAuthenticated()) {
 		redirect("/admin", RedirectType.replace);
@@ -16,7 +38,6 @@ export default async function AdminLoginPage() {
 	return (
 		<div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
 			<div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
-				{/* Header */}
 				<div className="text-center mb-8">
 					<div className="mx-auto w-16 h-16 bg-gray-900 dark:bg-white rounded-full flex items-center justify-center mb-4">
 						<LockIcon className="w-8 h-8 text-white dark:text-gray-900" />
@@ -29,8 +50,7 @@ export default async function AdminLoginPage() {
 					</p>
 				</div>
 
-				{/* Login Form - Server Action */}
-				<form action="/admin/auth/login" method="POST" className="space-y-6">
+				<form action={login} className="space-y-6">
 					<div>
 						<label
 							htmlFor="password"

@@ -1,9 +1,9 @@
 import { fetchQuery } from "convex/nextjs";
 import { PlusIcon, TagIcon } from "@/components/icons";
 import { api } from "@/convex/_generated/api";
-import CategoryActions from "../category-actions";
+import CategoryActions from "./category-actions";
 
-export default async function AdminCategoriesPage() {
+export default async function CategoriesPage() {
 	const categories = await fetchQuery(api.categories.getAllCategories);
 
 	return (

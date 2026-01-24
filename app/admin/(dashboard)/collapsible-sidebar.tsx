@@ -10,6 +10,7 @@ import {
 	XIcon,
 } from "@/components/icons";
 import { cn } from "@/lib/utils";
+import { logout } from "./actions";
 
 const links = [
 	{
@@ -42,7 +43,8 @@ function Link(props: LinkProps) {
 		<a
 			href={url}
 			className={cn(
-				"flex items-center py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors group",
+				"flex items-center py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100",
+				"dark:hover:bg-gray-700 rounded-lg transition-colors group",
 				collapsed ? "justify-center px-2" : "px-4",
 			)}
 			title={collapsed ? "Dashboard" : ""}
@@ -64,7 +66,8 @@ export default function CollapsibleSidebar() {
 		<nav
 			className={cn(
 				isCollapsed ? "w-16" : "w-64",
-				"bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 min-h-screen transition-all duration-300 ease-in-out relative",
+				"bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 min-h-screen",
+				"transition-all duration-300 ease-in-out relative",
 			)}
 		>
 			<button
@@ -107,29 +110,18 @@ export default function CollapsibleSidebar() {
 			</div>
 
 			<div
-				className={`
-							absolute bottom-0 
-							${isCollapsed ? "w-16" : "w-64"}
-							p-6 
-							border-t border-gray-200 dark:border-gray-700
-							transition-all duration-300
-						`}
+				className={cn(
+					"absolute bottom-0  p-6 border-t border-gray-200 dark:border-gray-700 transition-all duration-300",
+					isCollapsed ? "w-16" : "w-64",
+				)}
 			>
-				<form action="/admin/auth/logout" method="POST">
+				<form action={logout} method="POST">
 					<button
 						type="submit"
-						className={`
-									${isCollapsed ? "w-14" : "w-full"}
-									bg-red-600 hover:bg-red-700 
-									text-white 
-									${isCollapsed ? "px-1" : "px-4"}
-									py-2 
-									rounded-lg 
-									transition-colors 
-									flex items-center 
-									${isCollapsed ? "justify-center" : "justify-center"}
-									group
-								`}
+						className={cn(
+							"w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg transition-colors flex items-center justify-center",
+							isCollapsed ? "px-3" : "px-4",
+						)}
 						title={isCollapsed ? "Logout" : ""}
 					>
 						<LogOutIcon className="w-4 h-4 flex-shrink-0" />

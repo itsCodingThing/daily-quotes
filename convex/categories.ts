@@ -3,6 +3,7 @@ import { mutation, query } from "./_generated/server";
 
 // Get all categories
 export const getAllCategories = query({
+	args: {},
 	handler: async (ctx) => {
 		return await ctx.db.query("categories").collect();
 	},
@@ -50,6 +51,8 @@ export const createCategory = mutation({
 
 		return await ctx.db.insert("categories", {
 			...args,
+			description: args.description ?? "",
+			tags: args.tags ?? [],
 			quoteCount: 0,
 		});
 	},

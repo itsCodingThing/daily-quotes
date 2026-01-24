@@ -7,8 +7,8 @@ export default defineSchema({
 		color: v.string(),
 		gradient: v.string(),
 		icon: v.string(),
-		description: v.optional(v.string()),
-		tags: v.optional(v.array(v.string())),
+		description: v.string(),
+		tags: v.array(v.string()),
 		quoteCount: v.number(),
 	}).index("by_name", ["name"]),
 
@@ -16,7 +16,7 @@ export default defineSchema({
 		content: v.string(),
 		author: v.string(),
 		category: v.string(),
-		tags: v.optional(v.array(v.string())),
+		tags: v.array(v.string()),
 		randomness: v.string(),
 	})
 		.index("by_category", ["category"])
@@ -26,5 +26,7 @@ export default defineSchema({
 	metadata: defineTable({
 		totalQuotes: v.number(),
 		totalCategories: v.number(),
+		icons: v.array(v.string()),
+		colors: v.array(v.string()),
 	}),
 });
