@@ -115,7 +115,7 @@ export default function CollapsibleSidebar() {
 					isCollapsed ? "w-16" : "w-64",
 				)}
 			>
-				<form action={logout} method="POST">
+				<form action={logout}>
 					<button
 						type="submit"
 						className={cn(

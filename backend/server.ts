@@ -1,5 +1,5 @@
 import { api } from "@/convex/_generated/api";
-import { getRandomIntInclusive } from "@/lib/utils";
+import { env, getRandomIntInclusive } from "@/lib/utils";
 import { zValidator } from "@hono/zod-validator";
 import { fetchQuery } from "convex/nextjs";
 import { Hono } from "hono";
@@ -9,7 +9,25 @@ import z from "zod";
 
 const server = new Hono().basePath("/api");
 
-server.use(except(["/api/public/*"], bearerAuth({ token: "helloworld" })));
+server.use(
+	except(
+		["/api/public/*"],
+		bearerAuth({
+			verifyToken: async (token) => {
+				try {
+					const ev = await env();
+					if (ev.PASSWORD === token) {
+						return true;
+					}
+
+					return false;
+				} catch {
+					return false;
+				}
+			},
+		}),
+	),
+);
 
 server.get(
 	"/quote",

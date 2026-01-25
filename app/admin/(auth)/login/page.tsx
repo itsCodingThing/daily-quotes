@@ -1,31 +1,34 @@
 import { cookies } from "next/headers";
 import { RedirectType, redirect } from "next/navigation";
 import { LockIcon } from "@/components/icons";
+import { env } from "@/lib/utils";
 
-// Check if already authenticated
 async function isAuthenticated(): Promise<boolean> {
 	const cookieStore = await cookies();
 	return cookieStore.get("admin_auth")?.value === "true";
 }
 
 async function login(formData: FormData) {
+	"use server";
 	const password = formData.get("password") as string;
 
-	// Hardcoded authentication
-	if (password === "admin123") {
-		// Set secure cookie
-		const cookieStore = await cookies();
-		cookieStore.set("admin_auth", "true", {
-			httpOnly: true,
-			secure: process.env.NODE_ENV === "production",
-			sameSite: "lax",
-			maxAge: 60 * 60 * 24, // 24 hours
-			path: "/",
-		});
+	try {
+		const ev = await env();
+		if (password === ev.PASSWORD) {
+			const cookieStore = await cookies();
+			cookieStore.set("admin_auth", "true", {
+				httpOnly: true,
+				secure: process.env.NODE_ENV === "production",
+				sameSite: "lax",
+				maxAge: 60 * 60 * 24, // 24 hours
+				path: "/",
+			});
 
-		redirect("/admin");
-	} else {
-		// Redirect back with error
+			redirect("/admin");
+		} else {
+			redirect("/admin/login?error=invalid");
+		}
+	} catch {
 		redirect("/admin/login?error=invalid");
 	}
 }
@@ -78,17 +81,6 @@ export default async function AdminLoginPage() {
 						Sign In
 					</button>
 				</form>
-
-				{/* Demo Note */}
-				<div className="mt-8 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-					<p className="text-xs text-gray-600 dark:text-gray-400 text-center">
-						<strong>Demo Note:</strong> Use password{" "}
-						<code className="bg-gray-200 dark:bg-gray-600 px-2 py-1 rounded">
-							admin123
-						</code>{" "}
-						to access the admin panel.
-					</p>
-				</div>
 			</div>
 		</div>
 	);
