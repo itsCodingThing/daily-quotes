@@ -4,6 +4,7 @@ import { getRandomIntInclusive } from "../lib/utils";
 
 // Legacy function - kept for compatibility
 export const fetchQuote = query({
+  args: {},
 	handler: async (ctx) => {
 		return await ctx.db.query("quotes").first();
 	},
@@ -11,6 +12,7 @@ export const fetchQuote = query({
 
 // Get all quotes
 export const getAllQuotes = query({
+  args: {},
 	handler: async (ctx) => {
 		return await ctx.db.query("quotes").collect();
 	},

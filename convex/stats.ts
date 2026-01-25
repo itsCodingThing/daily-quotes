@@ -3,6 +3,7 @@ import { query } from "./_generated/server";
 
 // Get comprehensive quote statistics
 export const getQuoteStats = query({
+  args: {},
 	handler: async (ctx) => {
 		const quotes = await ctx.db.query("quotes").collect();
 		const categories = await ctx.db.query("categories").collect();
@@ -62,6 +63,7 @@ export const getQuoteStats = query({
 
 // Get category statistics
 export const getCategoryStats = query({
+  args: {},
 	handler: async (ctx) => {
 		const categories = await ctx.db.query("categories").collect();
 		const quotes = await ctx.db.query("quotes").collect();
@@ -215,6 +217,7 @@ export const getTagAnalytics = query({
 
 // Get content insights
 export const getContentInsights = query({
+  args: {},
 	handler: async (ctx) => {
 		const quotes = await ctx.db.query("quotes").collect();
 
@@ -289,6 +292,7 @@ export const getContentInsights = query({
 
 // Get search analytics
 export const getSearchAnalytics = query({
+  args: {},
 	handler: async (ctx) => {
 		const quotes = await ctx.db.query("quotes").collect();
 		const categories = await ctx.db.query("categories").collect();

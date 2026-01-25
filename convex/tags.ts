@@ -3,6 +3,7 @@ import { query } from "./_generated/server";
 
 // Get all quote tags
 export const getAllQuoteTags = query({
+  args: {},
 	handler: async (ctx) => {
 		const quotes = await ctx.db.query("quotes").collect();
 		const allTags = quotes.flatMap((quote) => quote.tags || []);
@@ -12,6 +13,7 @@ export const getAllQuoteTags = query({
 
 // Get all category tags
 export const getAllCategoryTags = query({
+  args: {},
 	handler: async (ctx) => {
 		const categories = await ctx.db.query("categories").collect();
 		const allTags = categories.flatMap((category) => category.tags || []);
@@ -21,6 +23,7 @@ export const getAllCategoryTags = query({
 
 // Get all tags (both quote and category tags)
 export const getAllTags = query({
+  args: {},
 	handler: async (ctx) => {
 		const quotes = await ctx.db.query("quotes").collect();
 		const categories = await ctx.db.query("categories").collect();
@@ -156,6 +159,7 @@ export const getPopularTags = query({
 
 // Get tag statistics across both levels
 export const getTagStatistics = query({
+  args: {},
 	handler: async (ctx) => {
 		const quotes = await ctx.db.query("quotes").collect();
 		const categories = await ctx.db.query("categories").collect();

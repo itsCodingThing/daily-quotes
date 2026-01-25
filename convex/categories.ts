@@ -108,6 +108,7 @@ export const deleteCategory = mutation({
 
 // Get categories with quote counts
 export const getCategoriesWithStats = query({
+  args: {},
 	handler: async (ctx) => {
 		const categories = await ctx.db.query("categories").collect();
 		const quotes = await ctx.db.query("quotes").collect();

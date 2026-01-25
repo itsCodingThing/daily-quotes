@@ -17,7 +17,7 @@ export default function CategoryModal() {
 		return null;
 	}
 
-	let categoryName = searchParams.get("category") ?? "";
+	const categoryName = searchParams.get("category") ?? "";
 	const selectedCategory = categories.find((c) => c.name === categoryName);
 
 	return (
