@@ -1,4 +1,4 @@
-# QuotesInHand
+# Daily Quotes
 
 An elegant random quotes generator built with Next.js.
 
