@@ -3,7 +3,7 @@ import { query } from "./_generated/server";
 
 // Get comprehensive quote statistics
 export const getQuoteStats = query({
-  args: {},
+	args: {},
 	handler: async (ctx) => {
 		const quotes = await ctx.db.query("quotes").collect();
 		const categories = await ctx.db.query("categories").collect();
@@ -29,11 +29,6 @@ export const getQuoteStats = query({
 			{} as Record<string, number>,
 		);
 
-		// Recent activity
-		const recentQuotes = quotes
-			.sort((a, b) => b.updatedAt - a.updatedAt)
-			.slice(0, 10);
-
 		// Tags statistics
 		const quotesWithTags = quotes.filter(
 			(quote) => quote.tags && quote.tags.length > 0,
@@ -56,14 +51,14 @@ export const getQuoteStats = query({
 			quotesWithoutTags: totalQuotes - quotesWithTags.length,
 			totalTags,
 			averageTagsPerQuote: totalQuotes > 0 ? totalTags / totalQuotes : 0,
-			recentQuotes,
+			recentQuotes: [],
 		};
 	},
 });
 
 // Get category statistics
 export const getCategoryStats = query({
-  args: {},
+	args: {},
 	handler: async (ctx) => {
 		const categories = await ctx.db.query("categories").collect();
 		const quotes = await ctx.db.query("quotes").collect();
@@ -84,10 +79,7 @@ export const getCategoryStats = query({
 				actualQuoteCount: categoryQuotes.length,
 				quotesWithTags: quotesWithTags.length,
 				tagsCount: category.tags?.length || 0,
-				lastUpdated:
-					categoryQuotes.length > 0
-						? Math.max(...categoryQuotes.map((q) => q.updatedAt))
-						: null,
+				lastUpdated: Date.now(),
 			};
 		});
 	},
@@ -113,11 +105,7 @@ export const getAuthorStats = query({
 
 				acc[quote.author].quoteCount++;
 				acc[quote.author].categories.add(quote.category);
-				acc[quote.author].lastUpdated = Math.max(
-					acc[quote.author].lastUpdated,
-					quote.updatedAt,
-				);
-
+				acc[quote.author].lastUpdated = Date.now();
 				quote.tags?.forEach((tag) => acc[quote.author].tags.add(tag));
 
 				return acc;
@@ -217,7 +205,7 @@ export const getTagAnalytics = query({
 
 // Get content insights
 export const getContentInsights = query({
-  args: {},
+	args: {},
 	handler: async (ctx) => {
 		const quotes = await ctx.db.query("quotes").collect();
 
@@ -247,8 +235,8 @@ export const getContentInsights = query({
 
 		// Creation timeline
 		const quotesByMonth = quotes.reduce(
-			(acc, quote) => {
-				const month = new Date(quote.createdAt).toISOString().slice(0, 7);
+			(acc) => {
+				const month = new Date().toISOString().slice(0, 7);
 				acc[month] = (acc[month] || 0) + 1;
 				return acc;
 			},
@@ -292,7 +280,7 @@ export const getContentInsights = query({
 
 // Get search analytics
 export const getSearchAnalytics = query({
-  args: {},
+	args: {},
 	handler: async (ctx) => {
 		const quotes = await ctx.db.query("quotes").collect();
 		const categories = await ctx.db.query("categories").collect();

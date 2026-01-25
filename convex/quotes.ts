@@ -4,7 +4,7 @@ import { getRandomIntInclusive } from "../lib/utils";
 
 // Legacy function - kept for compatibility
 export const fetchQuote = query({
-  args: {},
+	args: {},
 	handler: async (ctx) => {
 		return await ctx.db.query("quotes").first();
 	},
@@ -12,7 +12,7 @@ export const fetchQuote = query({
 
 // Get all quotes
 export const getAllQuotes = query({
-  args: {},
+	args: {},
 	handler: async (ctx) => {
 		return await ctx.db.query("quotes").collect();
 	},
@@ -163,6 +163,7 @@ export const createQuote = mutation({
 
 		const quoteId = await ctx.db.insert("quotes", {
 			...args,
+			tags: args.tags ?? [],
 			randomness: totalQuotes.toString(),
 		});
 		await ctx.db.patch("metadata", metadata._id, {
@@ -232,10 +233,7 @@ export const updateQuote = mutation({
 			}
 		}
 
-		return await ctx.db.patch(id, {
-			...updates,
-			updatedAt: Date.now(),
-		});
+		return await ctx.db.patch(id, updates);
 	},
 });
 
@@ -263,71 +261,6 @@ export const deleteQuote = mutation({
 
 		await ctx.db.delete(args.id);
 		return quote;
-	},
-});
-
-// Bulk create quotes
-export const bulkCreateQuotes = mutation({
-	args: {
-		quotes: v.array(
-			v.object({
-				content: v.string(),
-				author: v.string(),
-				category: v.string(),
-				tags: v.optional(v.array(v.string())),
-			}),
-		),
-	},
-	handler: async (ctx, args) => {
-		const now = Date.now();
-		const results = [];
-
-		for (const quoteData of args.quotes) {
-			// Validate category exists
-			const category = await ctx.db
-				.query("categories")
-				.withIndex("by_name", (q) => q.eq("name", quoteData.category))
-				.first();
-
-			if (!category) {
-				throw new Error(`Category "${quoteData.category}" does not exist`);
-			}
-
-			const quoteId = await ctx.db.insert("quotes", {
-				...quoteData,
-				createdAt: now,
-				updatedAt: now,
-			});
-
-			results.push(quoteId);
-		}
-
-		// Update all category counts
-		const categoryCounts = args.quotes.reduce(
-			(acc, quote) => {
-				acc[quote.category] = (acc[quote.category] || 0) + 1;
-				return acc;
-			},
-			{} as Record<string, number>,
-		);
-
-		for (const [categoryName, count] of Object.entries(categoryCounts)) {
-			const category = await ctx.db
-				.query("categories")
-				.withIndex("by_name", (q) => q.eq("name", categoryName))
-				.first();
-
-			if (category) {
-				const quotes = await ctx.db
-					.query("quotes")
-					.withIndex("by_category", (q) => q.eq("category", categoryName))
-					.collect();
-
-				await ctx.db.patch(category._id, { quoteCount: quotes.length });
-			}
-		}
-
-		return results;
 	},
 });
 
