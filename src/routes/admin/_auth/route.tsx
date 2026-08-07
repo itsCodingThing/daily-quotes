@@ -5,10 +5,8 @@ import { verify } from "@/server-fns/auth";
 export const Route = createFileRoute("/admin/_auth")({
 	beforeLoad: async () => {
 		try {
-			const result = await verify();
-			return {
-				token: result,
-			};
+			await verify();
+			return {};
 		} catch {
 			throw redirect({ to: "/admin/login" });
 		}

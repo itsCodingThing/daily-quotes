@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import {
 	BarChart3Icon,
@@ -59,6 +59,7 @@ function NavLink(props: LinkProps) {
 
 export default function CollapsibleSidebar() {
 	const [isCollapsed, setIsCollapsed] = useState(false);
+	const navigate = useNavigate();
 
 	const toggleSidebar = () => {
 		setIsCollapsed(!isCollapsed);
@@ -130,6 +131,7 @@ export default function CollapsibleSidebar() {
 					title={isCollapsed ? "Logout" : ""}
 					onClick={async () => {
 						await logout();
+						navigate({ to: "/admin/login" });
 					}}
 				>
 					<LogOutIcon className="w-4 h-4 shrink-0" />
