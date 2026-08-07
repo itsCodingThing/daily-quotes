@@ -15,6 +15,7 @@ import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminAuthCategoriesRouteImport } from './routes/admin/_auth/categories'
 import { Route as AdminAuthDashboardRouteImport } from './routes/admin/_auth/dashboard'
 import { Route as AdminAuthQuotesRouteImport } from './routes/admin/_auth/quotes'
+import { Route as AdminAuthCategoriesAddRouteImport } from './routes/admin/_auth/categories.add'
 import { Route as AdminAuthQuotesAddRouteImport } from './routes/admin/_auth/quotes.add'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const AdminAuthQuotesRoute = AdminAuthQuotesRouteImport.update({
   path: '/quotes',
   getParentRoute: () => AdminAuthRouteRoute,
 } as any)
+const AdminAuthCategoriesAddRoute = AdminAuthCategoriesAddRouteImport.update({
+  id: '/add',
+  path: '/add',
+  getParentRoute: () => AdminAuthCategoriesRoute,
+} as any)
 const AdminAuthQuotesAddRoute = AdminAuthQuotesAddRouteImport.update({
   id: '/add',
   path: '/add',
@@ -57,18 +63,20 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminAuthRouteRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
-  '/admin/categories': typeof AdminAuthCategoriesRoute
+  '/admin/categories': typeof AdminAuthCategoriesRouteWithChildren
   '/admin/dashboard': typeof AdminAuthDashboardRoute
   '/admin/quotes': typeof AdminAuthQuotesRouteWithChildren
+  '/admin/categories/add': typeof AdminAuthCategoriesAddRoute
   '/admin/quotes/add': typeof AdminAuthQuotesAddRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminAuthRouteRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
-  '/admin/categories': typeof AdminAuthCategoriesRoute
+  '/admin/categories': typeof AdminAuthCategoriesRouteWithChildren
   '/admin/dashboard': typeof AdminAuthDashboardRoute
   '/admin/quotes': typeof AdminAuthQuotesRouteWithChildren
+  '/admin/categories/add': typeof AdminAuthCategoriesAddRoute
   '/admin/quotes/add': typeof AdminAuthQuotesAddRoute
 }
 export interface FileRoutesById {
@@ -76,9 +84,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin/_auth': typeof AdminAuthRouteRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
-  '/admin/_auth/categories': typeof AdminAuthCategoriesRoute
+  '/admin/_auth/categories': typeof AdminAuthCategoriesRouteWithChildren
   '/admin/_auth/dashboard': typeof AdminAuthDashboardRoute
   '/admin/_auth/quotes': typeof AdminAuthQuotesRouteWithChildren
+  '/admin/_auth/categories/add': typeof AdminAuthCategoriesAddRoute
   '/admin/_auth/quotes/add': typeof AdminAuthQuotesAddRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/admin/categories'
     | '/admin/dashboard'
     | '/admin/quotes'
+    | '/admin/categories/add'
     | '/admin/quotes/add'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/admin/categories'
     | '/admin/dashboard'
     | '/admin/quotes'
+    | '/admin/categories/add'
     | '/admin/quotes/add'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/admin/_auth/categories'
     | '/admin/_auth/dashboard'
     | '/admin/_auth/quotes'
+    | '/admin/_auth/categories/add'
     | '/admin/_auth/quotes/add'
   fileRoutesById: FileRoutesById
 }
@@ -161,6 +173,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAuthQuotesRouteImport
       parentRoute: typeof AdminAuthRouteRoute
     }
+    '/admin/_auth/categories/add': {
+      id: '/admin/_auth/categories/add'
+      path: '/add'
+      fullPath: '/admin/categories/add'
+      preLoaderRoute: typeof AdminAuthCategoriesAddRouteImport
+      parentRoute: typeof AdminAuthCategoriesRoute
+    }
     '/admin/_auth/quotes/add': {
       id: '/admin/_auth/quotes/add'
       path: '/add'
@@ -170,6 +189,17 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AdminAuthCategoriesRouteChildren {
+  AdminAuthCategoriesAddRoute: typeof AdminAuthCategoriesAddRoute
+}
+
+const AdminAuthCategoriesRouteChildren: AdminAuthCategoriesRouteChildren = {
+  AdminAuthCategoriesAddRoute: AdminAuthCategoriesAddRoute,
+}
+
+const AdminAuthCategoriesRouteWithChildren =
+  AdminAuthCategoriesRoute._addFileChildren(AdminAuthCategoriesRouteChildren)
 
 interface AdminAuthQuotesRouteChildren {
   AdminAuthQuotesAddRoute: typeof AdminAuthQuotesAddRoute
@@ -184,13 +214,13 @@ const AdminAuthQuotesRouteWithChildren = AdminAuthQuotesRoute._addFileChildren(
 )
 
 interface AdminAuthRouteRouteChildren {
-  AdminAuthCategoriesRoute: typeof AdminAuthCategoriesRoute
+  AdminAuthCategoriesRoute: typeof AdminAuthCategoriesRouteWithChildren
   AdminAuthDashboardRoute: typeof AdminAuthDashboardRoute
   AdminAuthQuotesRoute: typeof AdminAuthQuotesRouteWithChildren
 }
 
 const AdminAuthRouteRouteChildren: AdminAuthRouteRouteChildren = {
-  AdminAuthCategoriesRoute: AdminAuthCategoriesRoute,
+  AdminAuthCategoriesRoute: AdminAuthCategoriesRouteWithChildren,
   AdminAuthDashboardRoute: AdminAuthDashboardRoute,
   AdminAuthQuotesRoute: AdminAuthQuotesRouteWithChildren,
 }

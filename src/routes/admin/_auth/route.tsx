@@ -19,10 +19,10 @@ export const Route = createFileRoute("/admin/_auth")({
 
 function AdminLayout() {
 	return (
-		<div className="h-dvh max-h-dvh bg-gray-700">
+		<div className="h-dvh max-h-dvh bg-background text-foreground">
 			<div className="flex">
 				<CollapsibleSidebar />
-				<main className="flex-1 bg-red-400">
+				<main className="flex-1 bg-muted/40">
 					<div className="h-dvh max-h-dvh overflow-y-auto">
 						<Outlet />
 					</div>

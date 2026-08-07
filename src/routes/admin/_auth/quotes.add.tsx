@@ -11,6 +11,9 @@ export const Route = createFileRoute("/admin/_auth/quotes/add")({
 	component: AddQuotePage,
 });
 
+const inputClasses =
+	"w-full px-4 py-3 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent transition-colors disabled:opacity-50 outline-none placeholder:text-muted-foreground";
+
 function AddQuotePage() {
 	const navigate = Route.useNavigate();
 	const { categories } = getRouteApi("/admin/_auth/quotes").useLoaderData();
@@ -28,14 +31,14 @@ function AddQuotePage() {
 					<div>
 						<label
 							htmlFor="content"
-							className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+							className="block text-sm font-medium text-foreground mb-2"
 						>
 							Content
 						</label>
 						<textarea
 							id="content"
 							name="content"
-							className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors disabled:opacity-50"
+							className={inputClasses}
 							rows={4}
 							placeholder="Enter the quote content"
 							required
@@ -45,7 +48,7 @@ function AddQuotePage() {
 					<div>
 						<label
 							htmlFor="author"
-							className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+							className="block text-sm font-medium text-foreground mb-2"
 						>
 							Author
 						</label>
@@ -53,7 +56,7 @@ function AddQuotePage() {
 							id="author"
 							name="author"
 							type="text"
-							className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors disabled:opacity-50"
+							className={inputClasses}
 							placeholder="Enter the author name"
 							required
 						/>
@@ -62,7 +65,7 @@ function AddQuotePage() {
 					<div>
 						<label
 							htmlFor="tags"
-							className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+							className="block text-sm font-medium text-foreground mb-2"
 						>
 							Tags (comma-separated)
 						</label>
@@ -70,7 +73,7 @@ function AddQuotePage() {
 							id="tags"
 							name="tags"
 							type="text"
-							className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors disabled:opacity-50"
+							className={inputClasses}
 							placeholder="motivational, success, life (optional)"
 						/>
 					</div>
@@ -78,14 +81,14 @@ function AddQuotePage() {
 					<div>
 						<label
 							htmlFor="category"
-							className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+							className="block text-sm font-medium text-foreground mb-2"
 						>
 							Category
 						</label>
 						<select
 							id="category"
 							name="category"
-							className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors disabled:opacity-50"
+							className={inputClasses}
 							required
 							defaultValue=""
 						>
@@ -102,13 +105,13 @@ function AddQuotePage() {
 
 					<button
 						type="submit"
-						className="w-full bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-gray-100 text-white dark:text-gray-900 font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
 					>
 						Create Quote
 					</button>
 					<button
 						type="submit"
-						className="w-full bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-gray-100 text-white dark:text-gray-900 font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+						className="w-full bg-secondary hover:bg-secondary/80 text-secondary-foreground font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
 						onClick={() => {
 							navigate({ to: ".." });
 						}}

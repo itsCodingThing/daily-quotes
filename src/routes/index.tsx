@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { getRandomQuote } from "@/server-fns/quote";
 
 export const Route = createFileRoute("/")({
@@ -12,8 +13,9 @@ function App() {
 	const quote = Route.useLoaderData();
 
 	return (
-		<div className="h-svh min-h-svh bg-gray-700 flex flex-col justify-between items-center">
-			<div className="space-y-8 w-2xl ">
+		<main className="min-h-svh flex flex-col items-center justify-between px-6 py-10">
+			<ThemeToggle className="fixed right-4 top-4 z-50" />
+			<div className="flex flex-1 items-center justify-center">
 				{quote && (
 					<QuoteCard
 						quote={{
@@ -24,15 +26,16 @@ function App() {
 					/>
 				)}
 			</div>
-			<a
-				href="https://github.com/itsCodingThing"
-				target="_blank"
-				rel="noopener noreferrer"
-				className="text-xl mb-3 font-medium"
-			>
-				<span>created by itsCodingThing</span>
-			</a>
-		</div>
+			<footer className="text-sm text-muted-foreground">
+				<a
+					href="https://github.com/itsCodingThing"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					created by itsCodingThing
+				</a>
+			</footer>
+		</main>
 	);
 }
 
@@ -46,26 +49,13 @@ interface QuoteCardProps {
 
 function QuoteCard({ quote }: QuoteCardProps) {
 	return (
-		<div className="p-8 md:p-12">
-			<div className="relative">
-				<div className="text-6xl font-serif text-gray-200 dark:text-gray-700 leading-none opacity-50">
-					&quot;
-				</div>
-
-				<p className="text-2xl md:text-3xl font-light text-white leading-relaxed tracking-tight relative z-10 pl-8">
-					{quote.content}
-				</p>
-
-				<div className="text-6xl font-serif text-gray-200 dark:text-gray-700 leading-none opacity-50 rotate-180">
-					&quot;
-				</div>
-			</div>
-
-			<div className="flex items-center justify-between pt-8">
-				<cite className="text-lg font-medium text-white not-italic">
-					{quote.author}
-				</cite>
-			</div>
-		</div>
+		<blockquote className="w-full max-w-2xl px-6">
+			<p className="font-serif text-3xl md:text-4xl leading-relaxed tracking-tight text-foreground">
+				&ldquo;{quote.content}&rdquo;
+			</p>
+			<cite className="mt-8 block text-base font-medium not-italic text-muted-foreground">
+				&mdash; {quote.author}
+			</cite>
+		</blockquote>
 	);
 }
