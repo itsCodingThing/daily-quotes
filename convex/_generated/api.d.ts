@@ -9,6 +9,7 @@
  */
 
 import type * as categories from "../categories.js";
+import type * as crons from "../crons.js";
 import type * as metadata from "../metadata.js";
 import type * as quotes from "../quotes.js";
 import type * as stats from "../stats.js";
@@ -22,6 +23,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   categories: typeof categories;
+  crons: typeof crons;
   metadata: typeof metadata;
   quotes: typeof quotes;
   stats: typeof stats;

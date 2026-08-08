@@ -4,13 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 3000",
-    "generate-routes": "tsr generate",
+    "tsr:gen": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check",
-    "type": "tsc"
+    "type": "tsc",
+    "convex:codegen": "convex codegen"
   },
   "dependencies": {
     "@convex-dev/react-query": "^0.1.0",
