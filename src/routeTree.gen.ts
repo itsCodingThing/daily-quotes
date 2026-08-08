@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminAuthRouteRouteImport } from './routes/admin/_auth/route'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as ApiPingRouteImport } from './routes/api/ping'
 import { Route as AdminAuthCategoriesRouteImport } from './routes/admin/_auth/categories'
 import { Route as AdminAuthDashboardRouteImport } from './routes/admin/_auth/dashboard'
 import { Route as AdminAuthQuotesRouteImport } from './routes/admin/_auth/quotes'
@@ -31,6 +32,11 @@ const AdminAuthRouteRoute = AdminAuthRouteRouteImport.update({
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin/login',
   path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPingRoute = ApiPingRouteImport.update({
+  id: '/api/ping',
+  path: '/api/ping',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminAuthCategoriesRoute = AdminAuthCategoriesRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminAuthRouteRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
+  '/api/ping': typeof ApiPingRoute
   '/admin/categories': typeof AdminAuthCategoriesRouteWithChildren
   '/admin/dashboard': typeof AdminAuthDashboardRoute
   '/admin/quotes': typeof AdminAuthQuotesRouteWithChildren
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminAuthRouteRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
+  '/api/ping': typeof ApiPingRoute
   '/admin/categories': typeof AdminAuthCategoriesRouteWithChildren
   '/admin/dashboard': typeof AdminAuthDashboardRoute
   '/admin/quotes': typeof AdminAuthQuotesRouteWithChildren
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin/_auth': typeof AdminAuthRouteRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
+  '/api/ping': typeof ApiPingRoute
   '/admin/_auth/categories': typeof AdminAuthCategoriesRouteWithChildren
   '/admin/_auth/dashboard': typeof AdminAuthDashboardRoute
   '/admin/_auth/quotes': typeof AdminAuthQuotesRouteWithChildren
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/admin/login'
+    | '/api/ping'
     | '/admin/categories'
     | '/admin/dashboard'
     | '/admin/quotes'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/admin/login'
+    | '/api/ping'
     | '/admin/categories'
     | '/admin/dashboard'
     | '/admin/quotes'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin/_auth'
     | '/admin/login'
+    | '/api/ping'
     | '/admin/_auth/categories'
     | '/admin/_auth/dashboard'
     | '/admin/_auth/quotes'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminAuthRouteRoute: typeof AdminAuthRouteRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
+  ApiPingRoute: typeof ApiPingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -150,6 +163,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/login'
       fullPath: '/admin/login'
       preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ping': {
+      id: '/api/ping'
+      path: '/api/ping'
+      fullPath: '/api/ping'
+      preLoaderRoute: typeof ApiPingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/_auth/categories': {
@@ -233,6 +253,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminAuthRouteRoute: AdminAuthRouteRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
+  ApiPingRoute: ApiPingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

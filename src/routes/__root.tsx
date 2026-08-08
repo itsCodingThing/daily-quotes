@@ -58,12 +58,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 		<html lang="en" suppressHydrationWarning className="dark">
 			<head>
 				<HeadContent />
-				<script
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: static theme bootstrap, no user input
-					dangerouslySetInnerHTML={{
-						__html: `(function(){try{var t=localStorage.getItem("theme");var d=!t||t==="dark";document.documentElement.classList.toggle("dark",d);}catch(e){document.documentElement.classList.add("dark");}})();`,
-					}}
-				/>
 			</head>
 			<body>
 				{children}

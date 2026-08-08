@@ -3,6 +3,15 @@ import CollapsibleSidebar from "@/components/collapsible-sidebar";
 import { verify } from "@/server-fns/auth";
 
 export const Route = createFileRoute("/admin/_auth")({
+	head: () => ({
+		meta: [
+			{
+				title: "Quotes - Admin",
+				description:
+					"Elegant quotes with dark mode support. Discover daily inspiration, wisdom, and motivation from great minds with thoughtful typography.",
+			},
+		],
+	}),
 	beforeLoad: async () => {
 		try {
 			await verify();

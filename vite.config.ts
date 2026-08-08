@@ -16,9 +16,6 @@ const config = defineConfig({
 		babel({ presets: [reactCompilerPreset()] }),
 		nitro(),
 	],
-	environments: {
-		ssr: { build: { rollupOptions: { input: "./server.ts" } } },
-	},
 });
 
 export default config;
