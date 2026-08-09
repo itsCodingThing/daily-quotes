@@ -4,7 +4,7 @@ import { getRandomQuote } from "@/server-fns/quote";
 
 export const Route = createFileRoute("/")({
 	component: App,
-	loader: async () => {
+	loader: () => {
 		return {
 			deferredQuote: getRandomQuote(),
 		};
@@ -42,10 +42,10 @@ function QuoteCard() {
 			{(quote) => (
 				<blockquote className="w-full max-w-2xl px-6">
 					<p className="font-serif text-3xl md:text-4xl leading-relaxed tracking-tight text-foreground">
-						&ldquo;{quote?.content}&rdquo;
+						&ldquo;{quote.content}&rdquo;
 					</p>
 					<cite className="mt-8 block text-base font-medium not-italic text-muted-foreground">
-						&mdash; {quote?.author}
+						&mdash; {quote.title}
 					</cite>
 				</blockquote>
 			)}

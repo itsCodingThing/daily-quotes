@@ -40,6 +40,9 @@
   --sidebar-accent-foreground: #211c14;
   --sidebar-border: #e0d6c0;
   --sidebar-ring: #b5643b;
+  --scrollbar-track: #efe8da;
+  --scrollbar-thumb: #c9bc9f;
+  --scrollbar-thumb-hover: #a39682;
 }
 
 .dark {
@@ -75,6 +78,9 @@
   --sidebar-accent-foreground: #ebe2d3;
   --sidebar-border: #332b20;
   --sidebar-ring: #cd8a55;
+  --scrollbar-track: #2a231a;
+  --scrollbar-thumb: #4a4136;
+  --scrollbar-thumb-hover: #a39682;
 }
 
 @theme inline {
@@ -137,6 +143,34 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 5px;
+    border: 2px solid var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
   }
 
   a {

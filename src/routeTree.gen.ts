@@ -10,136 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminAuthRouteRouteImport } from './routes/admin/_auth/route'
-import { Route as AdminLoginRouteImport } from './routes/admin/login'
-import { Route as ApiPingRouteImport } from './routes/api/ping'
-import { Route as AdminAuthCategoriesRouteImport } from './routes/admin/_auth/categories'
-import { Route as AdminAuthDashboardRouteImport } from './routes/admin/_auth/dashboard'
-import { Route as AdminAuthQuotesRouteImport } from './routes/admin/_auth/quotes'
-import { Route as AdminAuthCategoriesAddRouteImport } from './routes/admin/_auth/categories.add'
-import { Route as AdminAuthQuotesAddRouteImport } from './routes/admin/_auth/quotes.add'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminAuthRouteRoute = AdminAuthRouteRouteImport.update({
-  id: '/admin/_auth',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/admin/login',
-  path: '/admin/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPingRoute = ApiPingRouteImport.update({
-  id: '/api/ping',
-  path: '/api/ping',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminAuthCategoriesRoute = AdminAuthCategoriesRouteImport.update({
-  id: '/categories',
-  path: '/categories',
-  getParentRoute: () => AdminAuthRouteRoute,
-} as any)
-const AdminAuthDashboardRoute = AdminAuthDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AdminAuthRouteRoute,
-} as any)
-const AdminAuthQuotesRoute = AdminAuthQuotesRouteImport.update({
-  id: '/quotes',
-  path: '/quotes',
-  getParentRoute: () => AdminAuthRouteRoute,
-} as any)
-const AdminAuthCategoriesAddRoute = AdminAuthCategoriesAddRouteImport.update({
-  id: '/add',
-  path: '/add',
-  getParentRoute: () => AdminAuthCategoriesRoute,
-} as any)
-const AdminAuthQuotesAddRoute = AdminAuthQuotesAddRouteImport.update({
-  id: '/add',
-  path: '/add',
-  getParentRoute: () => AdminAuthQuotesRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminAuthRouteRouteWithChildren
-  '/admin/login': typeof AdminLoginRoute
-  '/api/ping': typeof ApiPingRoute
-  '/admin/categories': typeof AdminAuthCategoriesRouteWithChildren
-  '/admin/dashboard': typeof AdminAuthDashboardRoute
-  '/admin/quotes': typeof AdminAuthQuotesRouteWithChildren
-  '/admin/categories/add': typeof AdminAuthCategoriesAddRoute
-  '/admin/quotes/add': typeof AdminAuthQuotesAddRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminAuthRouteRouteWithChildren
-  '/admin/login': typeof AdminLoginRoute
-  '/api/ping': typeof ApiPingRoute
-  '/admin/categories': typeof AdminAuthCategoriesRouteWithChildren
-  '/admin/dashboard': typeof AdminAuthDashboardRoute
-  '/admin/quotes': typeof AdminAuthQuotesRouteWithChildren
-  '/admin/categories/add': typeof AdminAuthCategoriesAddRoute
-  '/admin/quotes/add': typeof AdminAuthQuotesAddRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin/_auth': typeof AdminAuthRouteRouteWithChildren
-  '/admin/login': typeof AdminLoginRoute
-  '/api/ping': typeof ApiPingRoute
-  '/admin/_auth/categories': typeof AdminAuthCategoriesRouteWithChildren
-  '/admin/_auth/dashboard': typeof AdminAuthDashboardRoute
-  '/admin/_auth/quotes': typeof AdminAuthQuotesRouteWithChildren
-  '/admin/_auth/categories/add': typeof AdminAuthCategoriesAddRoute
-  '/admin/_auth/quotes/add': typeof AdminAuthQuotesAddRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/admin'
-    | '/admin/login'
-    | '/api/ping'
-    | '/admin/categories'
-    | '/admin/dashboard'
-    | '/admin/quotes'
-    | '/admin/categories/add'
-    | '/admin/quotes/add'
+  fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/admin'
-    | '/admin/login'
-    | '/api/ping'
-    | '/admin/categories'
-    | '/admin/dashboard'
-    | '/admin/quotes'
-    | '/admin/categories/add'
-    | '/admin/quotes/add'
-  id:
-    | '__root__'
-    | '/'
-    | '/admin/_auth'
-    | '/admin/login'
-    | '/api/ping'
-    | '/admin/_auth/categories'
-    | '/admin/_auth/dashboard'
-    | '/admin/_auth/quotes'
-    | '/admin/_auth/categories/add'
-    | '/admin/_auth/quotes/add'
+  to: '/'
+  id: '__root__' | '/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminAuthRouteRoute: typeof AdminAuthRouteRouteWithChildren
-  AdminLoginRoute: typeof AdminLoginRoute
-  ApiPingRoute: typeof ApiPingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -151,109 +48,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/_auth': {
-      id: '/admin/_auth'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminAuthRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/login': {
-      id: '/admin/login'
-      path: '/admin/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/ping': {
-      id: '/api/ping'
-      path: '/api/ping'
-      fullPath: '/api/ping'
-      preLoaderRoute: typeof ApiPingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/_auth/categories': {
-      id: '/admin/_auth/categories'
-      path: '/categories'
-      fullPath: '/admin/categories'
-      preLoaderRoute: typeof AdminAuthCategoriesRouteImport
-      parentRoute: typeof AdminAuthRouteRoute
-    }
-    '/admin/_auth/dashboard': {
-      id: '/admin/_auth/dashboard'
-      path: '/dashboard'
-      fullPath: '/admin/dashboard'
-      preLoaderRoute: typeof AdminAuthDashboardRouteImport
-      parentRoute: typeof AdminAuthRouteRoute
-    }
-    '/admin/_auth/quotes': {
-      id: '/admin/_auth/quotes'
-      path: '/quotes'
-      fullPath: '/admin/quotes'
-      preLoaderRoute: typeof AdminAuthQuotesRouteImport
-      parentRoute: typeof AdminAuthRouteRoute
-    }
-    '/admin/_auth/categories/add': {
-      id: '/admin/_auth/categories/add'
-      path: '/add'
-      fullPath: '/admin/categories/add'
-      preLoaderRoute: typeof AdminAuthCategoriesAddRouteImport
-      parentRoute: typeof AdminAuthCategoriesRoute
-    }
-    '/admin/_auth/quotes/add': {
-      id: '/admin/_auth/quotes/add'
-      path: '/add'
-      fullPath: '/admin/quotes/add'
-      preLoaderRoute: typeof AdminAuthQuotesAddRouteImport
-      parentRoute: typeof AdminAuthQuotesRoute
-    }
   }
 }
 
-interface AdminAuthCategoriesRouteChildren {
-  AdminAuthCategoriesAddRoute: typeof AdminAuthCategoriesAddRoute
-}
-
-const AdminAuthCategoriesRouteChildren: AdminAuthCategoriesRouteChildren = {
-  AdminAuthCategoriesAddRoute: AdminAuthCategoriesAddRoute,
-}
-
-const AdminAuthCategoriesRouteWithChildren =
-  AdminAuthCategoriesRoute._addFileChildren(AdminAuthCategoriesRouteChildren)
-
-interface AdminAuthQuotesRouteChildren {
-  AdminAuthQuotesAddRoute: typeof AdminAuthQuotesAddRoute
-}
-
-const AdminAuthQuotesRouteChildren: AdminAuthQuotesRouteChildren = {
-  AdminAuthQuotesAddRoute: AdminAuthQuotesAddRoute,
-}
-
-const AdminAuthQuotesRouteWithChildren = AdminAuthQuotesRoute._addFileChildren(
-  AdminAuthQuotesRouteChildren,
-)
-
-interface AdminAuthRouteRouteChildren {
-  AdminAuthCategoriesRoute: typeof AdminAuthCategoriesRouteWithChildren
-  AdminAuthDashboardRoute: typeof AdminAuthDashboardRoute
-  AdminAuthQuotesRoute: typeof AdminAuthQuotesRouteWithChildren
-}
-
-const AdminAuthRouteRouteChildren: AdminAuthRouteRouteChildren = {
-  AdminAuthCategoriesRoute: AdminAuthCategoriesRouteWithChildren,
-  AdminAuthDashboardRoute: AdminAuthDashboardRoute,
-  AdminAuthQuotesRoute: AdminAuthQuotesRouteWithChildren,
-}
-
-const AdminAuthRouteRouteWithChildren = AdminAuthRouteRoute._addFileChildren(
-  AdminAuthRouteRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminAuthRouteRoute: AdminAuthRouteRouteWithChildren,
-  AdminLoginRoute: AdminLoginRoute,
-  ApiPingRoute: ApiPingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
