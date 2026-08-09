@@ -14,11 +14,16 @@ export const Route = createFileRoute("/")({
 function App() {
 	return (
 		<main className="min-h-svh flex flex-col items-center justify-between px-6 py-10">
+			<img
+				src="/logo.png"
+				className="h-10 fixed left-4 top-4 z-50"
+				alt="logo"
+			/>
 			<ThemeToggle className="fixed right-4 top-4 z-50" />
 			<div className="flex flex-1 items-center justify-center">
 				<QuoteCard />
 			</div>
-			<footer className="text-sm text-muted-foreground">
+			<footer className="text-sm text-muted-foreground mt-5 md:mt-10">
 				<a
 					href="https://github.com/itsCodingThing"
 					target="_blank"
@@ -40,10 +45,20 @@ function QuoteCard() {
 			fallback={<span className="text-3xl">Loading...</span>}
 		>
 			{(quote) => (
-				<blockquote className="w-full max-w-2xl px-6">
-					<p className="font-serif text-3xl md:text-4xl leading-relaxed tracking-tight text-foreground">
-						&ldquo;{quote.content}&rdquo;
+				<blockquote className="w-full max-w-2xl max-h-3xl px-6">
+					<div className="w-full text-left">
+						<span className="font-serif font-bold text-8xl w-full leading-relaxed tracking-tight text-foreground">
+							&ldquo;
+						</span>
+					</div>
+					<p className="font-serif px-5 md:px-10 text-3xl leading-relaxed tracking-tight text-foreground">
+						{quote.content}
 					</p>
+					<div className="w-full text-right">
+						<span className="font-serif font-bold text-8xl w-full text-right leading-relaxed tracking-tight text-foreground">
+							&rdquo;
+						</span>
+					</div>
 					<cite className="mt-8 block text-base font-medium not-italic text-muted-foreground">
 						&mdash; {quote.title}
 					</cite>
