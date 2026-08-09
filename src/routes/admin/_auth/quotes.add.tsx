@@ -1,4 +1,4 @@
-import { createFileRoute, getRouteApi } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
 	Dialog,
 	DialogContent,
@@ -16,7 +16,6 @@ const inputClasses =
 
 function AddQuotePage() {
 	const navigate = Route.useNavigate();
-	const { categories } = getRouteApi("/admin/_auth/quotes").useLoaderData();
 
 	return (
 		<Dialog open>
@@ -76,31 +75,6 @@ function AddQuotePage() {
 							className={inputClasses}
 							placeholder="motivational, success, life (optional)"
 						/>
-					</div>
-
-					<div>
-						<label
-							htmlFor="category"
-							className="block text-sm font-medium text-foreground mb-2"
-						>
-							Category
-						</label>
-						<select
-							id="category"
-							name="category"
-							className={inputClasses}
-							required
-							defaultValue=""
-						>
-							<option value="" disabled>
-								Select a category
-							</option>
-							{categories.map((category) => (
-								<option key={category.name} value={category.name}>
-									{category.name}
-								</option>
-							))}
-						</select>
 					</div>
 
 					<button

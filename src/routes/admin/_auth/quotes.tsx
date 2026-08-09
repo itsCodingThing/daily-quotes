@@ -1,6 +1,5 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { BookOpenIcon, PlusIcon, TagIcon } from "@/components/icons";
-import { getAllCategories } from "@/server-fns/category";
 import { getAllQuotes } from "@/server-fns/quote";
 
 export const Route = createFileRoute("/admin/_auth/quotes")({
@@ -8,13 +7,12 @@ export const Route = createFileRoute("/admin/_auth/quotes")({
 	loader: async () => {
 		return {
 			quotes: await getAllQuotes(),
-			categories: await getAllCategories(),
 		};
 	},
 });
 
 function QutoesPage() {
-	const { quotes, categories } = Route.useLoaderData();
+	const { quotes } = Route.useLoaderData();
 
 	return (
 		<div className="p-8 grid grid-cols-3 gap-3">
@@ -60,9 +58,7 @@ function QutoesPage() {
 							<h3 className="text-sm font-medium text-muted-foreground">
 								Total Categories
 							</h3>
-							<p className="text-2xl font-bold text-foreground">
-								{categories.length}
-							</p>
+							<p className="text-2xl font-bold text-foreground"></p>
 						</div>
 					</div>
 				</div>
@@ -73,9 +69,7 @@ function QutoesPage() {
 							<h3 className="text-sm font-medium text-muted-foreground">
 								Quotes with Tags
 							</h3>
-							<p className="text-2xl font-bold text-foreground">
-								{quotes.filter((q) => q.tags && q.tags.length > 0).length}
-							</p>
+							<p className="text-2xl font-bold text-foreground"></p>
 						</div>
 					</div>
 				</div>
@@ -110,7 +104,7 @@ function QutoesPage() {
 						<tbody>
 							{quotes.map((quote) => (
 								<tr
-									key={quote._id}
+									key={quote.num}
 									className="border-b border-border hover:bg-muted/50"
 								>
 									<td className="p-4">
@@ -121,40 +115,14 @@ function QutoesPage() {
 										</div>
 									</td>
 									<td className="p-4">
-										<p className="text-sm text-foreground">{quote.author}</p>
+										<p className="text-sm text-foreground">{quote.title}</p>
 									</td>
 									<td className="p-4">
-										<span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary text-secondary-foreground">
-											{quote.category}
-										</span>
+										<span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary text-secondary-foreground"></span>
 									</td>
+									<td className="p-4"></td>
 									<td className="p-4">
-										{quote.tags && quote.tags.length > 0 ? (
-											<div className="flex flex-wrap gap-1">
-												{quote.tags.slice(0, 3).map((tag: string) => (
-													<span
-														key={tag}
-														className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-muted text-muted-foreground"
-													>
-														{tag}
-													</span>
-												))}
-												{quote.tags.length > 3 && (
-													<span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium text-muted-foreground">
-														+{quote.tags.length - 3}
-													</span>
-												)}
-											</div>
-										) : (
-											<span className="text-xs text-muted-foreground">
-												No tags
-											</span>
-										)}
-									</td>
-									<td className="p-4">
-										<p className="text-sm text-muted-foreground">
-											{new Date(quote._creationTime).toLocaleDateString()}
-										</p>
+										<p className="text-sm text-muted-foreground"></p>
 									</td>
 									<td className="p-4">aciton</td>
 								</tr>

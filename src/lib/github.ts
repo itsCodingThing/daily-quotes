@@ -2,7 +2,13 @@ import { Octokit } from "octokit";
 
 export const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN });
 
-export async function findQuotesJsonGist() {
+interface Quote {
+	num: string;
+	title: string;
+	content: string;
+}
+
+export async function fetchQuotesJsonGist() {
 	const gists = await octokit.rest.gists.list();
 
 	const gist = gists.data.find(({ files }) => {
@@ -19,8 +25,16 @@ export async function findQuotesJsonGist() {
 	});
 
 	if (!gist) {
-		throw new Error("unable to file gist");
+		throw new Error("unable to find gist");
 	}
 
-	return { ...gist, raw_url: gist.files["quotes.json"].raw_url ?? "" };
+	const raw_url = gist.files["quotes.json"].raw_url;
+	if (!raw_url) {
+		throw new Error("unable to find raw url");
+	}
+
+	const res = await fetch(raw_url);
+	const data: Quote[] = await res.json();
+
+	return data;
 }

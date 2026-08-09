@@ -8,7 +8,7 @@ import {
 	UsersIcon,
 } from "@/components/icons";
 import { Skeleton } from "@/components/ui/skeleton";
-import { stats } from "@/server-fns/stats";
+import { getAllQuotes } from "@/server-fns/quote";
 
 export const Route = createFileRoute("/admin/_auth/dashboard")({
 	component: DashboardPage,
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/admin/_auth/dashboard")({
 	pendingMs: 0,
 	pendingMinMs: 200,
 	loader: async () => {
-		return await stats();
+		return getAllQuotes();
 	},
 });
 
@@ -40,9 +40,6 @@ function DashboardPage() {
 		);
 	}
 
-	const { computedAt, quoteStats, categoryStats, tagStats, contentInsights } =
-		data;
-
 	return (
 		<div className="space-y-6 px-10 py-8">
 			<div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
@@ -58,166 +55,8 @@ function DashboardPage() {
 					<CalendarIcon className="h-4 w-4 text-muted-foreground" />
 					<div>
 						<p className="text-xs text-muted-foreground">Last updated</p>
-						<p className="text-sm font-medium text-foreground">
-							{new Date(computedAt).toLocaleString()}
-						</p>
+						<p className="text-sm font-medium text-foreground"></p>
 					</div>
-				</div>
-			</div>
-
-			<div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-				<StatCard
-					icon={BookOpenIcon}
-					label="Total Quotes"
-					value={quoteStats.totalQuotes}
-				/>
-				<StatCard
-					icon={TagIcon}
-					label="Categories"
-					value={quoteStats.totalCategories}
-				/>
-				<StatCard
-					icon={UsersIcon}
-					label="Authors"
-					value={quoteStats.totalAuthors}
-				/>
-				<StatCard
-					icon={BarChart3Icon}
-					label="Quotes with Tags"
-					value={quoteStats.quotesWithTags}
-				/>
-			</div>
-
-			<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-				<div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-					<h3 className="mb-4 text-lg font-medium text-foreground">
-						Quick Actions
-					</h3>
-					<div className="flex flex-col items-center justify-between gap-1 md:flex-row">
-						<a
-							href="/admin/quotes/add"
-							className="block w-full rounded-lg bg-primary px-4 py-3 text-left text-primary-foreground transition-colors hover:bg-primary/90 md:w-auto"
-						>
-							Add New Quote
-						</a>
-						<a
-							href="/admin/categories/add"
-							className="block w-full rounded-lg bg-secondary px-4 py-3 text-left text-secondary-foreground transition-colors hover:bg-secondary/80 md:w-auto"
-						>
-							Add New Category
-						</a>
-					</div>
-				</div>
-
-				<div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-					<h3 className="mb-4 text-lg font-medium text-foreground">
-						Top Authors
-					</h3>
-					<div className="space-y-2">
-						{quoteStats.topAuthors.slice(0, 5).map((author) => (
-							<div
-								key={author.author}
-								className="flex items-center justify-between"
-							>
-								<span className="text-sm text-foreground">{author.author}</span>
-								<span className="text-sm text-muted-foreground">
-									{author.count} quotes
-								</span>
-							</div>
-						))}
-					</div>
-				</div>
-			</div>
-
-			<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-				<div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-					<h3 className="mb-4 text-lg font-medium text-foreground">Top Tags</h3>
-					<div className="space-y-2">
-						{tagStats.slice(0, 5).map((tag) => (
-							<div key={tag.tag} className="flex items-center justify-between">
-								<span className="text-sm text-foreground">{tag.tag}</span>
-								<span className="text-sm text-muted-foreground">
-									{tag.totalUsage} uses
-								</span>
-							</div>
-						))}
-					</div>
-				</div>
-
-				<div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-					<h3 className="mb-4 text-lg font-medium text-foreground">
-						Content Insights
-					</h3>
-					<div className="space-y-3">
-						<div className="flex items-center justify-between">
-							<span className="text-sm text-muted-foreground">
-								Avg quote length
-							</span>
-							<span className="text-sm font-medium text-foreground">
-								{contentInsights.averageQuoteLength} chars
-							</span>
-						</div>
-						<div className="flex items-center justify-between">
-							<span className="text-sm text-muted-foreground">Shortest</span>
-							<span className="max-w-[60%] truncate text-sm font-medium text-foreground">
-								{contentInsights.shortestQuote?.author ?? "—"}
-							</span>
-						</div>
-						<div className="flex items-center justify-between">
-							<span className="text-sm text-muted-foreground">Longest</span>
-							<span className="max-w-[60%] truncate text-sm font-medium text-foreground">
-								{contentInsights.longestQuote?.author ?? "—"}
-							</span>
-						</div>
-						<div className="flex items-center justify-between">
-							<span className="text-sm text-muted-foreground">
-								Tag coverage
-							</span>
-							<span className="text-sm font-medium text-foreground">
-								{contentInsights.tagCoverage.coveragePercentage}%
-							</span>
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-				<h3 className="mb-4 text-lg font-medium text-foreground">
-					Categories Overview
-				</h3>
-				<div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-					{categoryStats.map((category) => {
-						const maxCount = Math.max(
-							...categoryStats.map((c) => c.actualQuoteCount),
-							1,
-						);
-						return (
-							<div key={category.name} className="rounded-lg bg-muted/50 p-4">
-								<div className="mb-2 flex items-center justify-between">
-									<span className="flex items-center">
-										<span className="mr-2 text-xl">{category.icon}</span>
-										<span className="font-medium text-foreground">
-											{category.name}
-										</span>
-									</span>
-									<span className="text-sm text-muted-foreground">
-										{category.actualQuoteCount} quotes
-									</span>
-								</div>
-								<div className="h-2 w-full rounded-full bg-secondary">
-									<div
-										className="h-2 rounded-full bg-primary"
-										style={{
-											width: `${Math.min(
-												(category.actualQuoteCount / maxCount) * 100,
-												100,
-											)}%`,
-										}}
-									/>
-								</div>
-							</div>
-						);
-					})}
 				</div>
 			</div>
 		</div>
