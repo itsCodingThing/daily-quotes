@@ -1,7 +1,17 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "daily-quotes",
-  "compatibility_date": "2026-08-08",
-  "compatibility_flags": ["nodejs_compat"],
-  "main": "@tanstack/react-start/server-entry"
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "daily-quotes",
+	"compatibility_date": "2026-08-08",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"main": "@tanstack/react-start/server-entry",
+	"d1_databases": [
+		{
+			"binding": "db1",
+			"database_name": "db1",
+			"database_id": "2fd70fa0-1014-498f-91ca-fefd1434a4de",
+      "migrations_dir": "drizzle"
+		}
+	]
 }
