@@ -11,6 +11,7 @@
 			"**/src/**/*",
 			"**/.vscode/**/*",
 			"**/index.html",
+			"**/package.json",
 			"**/vite.config.ts",
 			"**/nitro.config.ts",
 			"!**/src/routeTree.gen.ts",

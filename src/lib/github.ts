@@ -1,6 +1,9 @@
 import { Octokit } from "octokit";
+import { retreiveEnv } from "./utils";
 
-export const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN });
+const env = await retreiveEnv();
+
+export const octokit = new Octokit({ auth: env.GITHUB_TOKEN });
 
 interface Quote {
 	num: string;

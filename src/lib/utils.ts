@@ -22,6 +22,7 @@ export async function retreiveEnv() {
 	const Env = z.object({
 		ADMIN_PASSWORD: z.string().min(1),
 		AUTH_SECRET: z.string().min(1),
+		GITHUB_TOKEN: z.string().min(1),
 	});
 
 	return await Env.parseAsync(process.env);
