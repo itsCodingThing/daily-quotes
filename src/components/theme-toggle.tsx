@@ -14,7 +14,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 			}
 			title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
 			className={cn(
-				"inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-card text-card-foreground shadow-xs transition-colors hover:bg-muted",
+				"inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-card text-card-foreground shadow-xs transition-colors hover:bg-muted cursor-pointer",
 				className,
 			)}
 		>
