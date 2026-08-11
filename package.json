@@ -26,6 +26,7 @@
 		"clsx": "^2.1.1",
 		"cookie-es": "^3.1.1",
 		"drizzle-orm": "^0.45.2",
+		"html-to-image": "^1.11.13",
 		"lucide-react": "^1.31.0",
 		"octokit": "^5.0.5",
 		"radix-ui": "^1.6.7",

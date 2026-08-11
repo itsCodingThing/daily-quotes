@@ -5,6 +5,7 @@ export {
 	CalendarIcon,
 	ChevronDownIcon,
 	CircleXIcon,
+	DownloadIcon,
 	EditIcon,
 	GiftIcon,
 	LayoutGridIcon,
