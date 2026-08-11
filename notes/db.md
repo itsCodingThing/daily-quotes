@@ -1,8 +1,20 @@
 <!-- markdownlint-disable-file MD013 -->
 
-# use this cmds to import/export database
+# Database (D1 + drizzle)
 
-To import
+- D1 binding is `db1` (see `wrangler.jsonc`). `src/db/db.ts` exposes `db = drizzle(env.db1)`; schema in `src/db/schema.ts`.
+- Migrations live in `drizzle/` and are applied by wrangler on deploy.
+
+## Migrations
+
+- Generate a migration: `bunx drizzle-kit generate`
+- Apply to remote DB: `bunx drizzle-kit migrate`
+- Apply to local DB: `wrangler d1 execute db1 --local --file=<migration.sql>`
+- Needs `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_DATABASE_ID`, `CLOUDFLARE_D1_TOKEN` in the environment (see `notes/env.md`).
+
+## Import / export
+
+To import:
 
 ```sh
 bunx wrangler d1 execute example-db --remote --file=users_export.sql
@@ -14,26 +26,10 @@ To export only D1 table schema:
 bunx wrangler d1 export <database_name> --remote --table=<table_name> --output=./schema.sql --no-data
 ```
 
-To export only D1 database data:
+To export only D1 data:
 
 ```sh
 bunx wrangler d1 export <database_name> --remote --output=./data.sql --no-schema
 ```
 
-- use --local for local db
-
-To generate migration
-
-```sh
-bunx drizzle-kit generate
-```
-
-If you setuped drizzle config correctly with d1
-To migrate remote db
-
-```sh
-bunx drizzle-kit migrate
-```
-
-- all the migration will generate in the /drizzle folder
-- if setuped correctly all the migration will be applied from the that folder
+- Use `--local` instead of `--remote` to target the local DB.

@@ -1,5 +1,15 @@
 Welcome to your new TanStack Start app!
 
+# Documentation
+
+Project-specific docs live in [`notes/`](notes/):
+
+- [`notes/cmds.md`](notes/cmds.md) — common commands
+- [`notes/deploy.md`](notes/deploy.md) — deployment
+- [`notes/db.md`](notes/db.md) — D1 database commands
+- [`notes/env.md`](notes/env.md) — environment variables
+- [`notes/architecture.md`](notes/architecture.md) — architecture
+
 # Getting Started
 
 To run this application:
