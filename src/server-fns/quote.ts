@@ -1,18 +1,17 @@
 import { createServerFn } from "@tanstack/react-start";
-import { fetchQuotesJsonGist } from "@/lib/github";
-import { getRandomIntInclusive } from "@/lib/utils";
+import { sql } from "drizzle-orm";
+import { db } from "@/db/db";
+import { quotes } from "@/db/schema";
 
 export const getRandomQuote = createServerFn({ method: "GET" }).handler(
 	async () => {
-		const gist = await fetchQuotesJsonGist();
-		const n = getRandomIntInclusive(1, gist.length);
-		return gist[n];
+		const rows = await db.select().from(quotes).orderBy(sql`RANDOM()`).limit(1);
+		return rows[0];
 	},
 );
 
 export const getAllQuotes = createServerFn({ method: "GET" }).handler(
 	async () => {
-		const gist = await fetchQuotesJsonGist();
-		return gist;
+		return db.select().from(quotes);
 	},
 );
