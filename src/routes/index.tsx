@@ -42,7 +42,11 @@ function QuoteCard() {
 	return (
 		<Await
 			promise={deferredQuote}
-			fallback={<span className="text-3xl">Loading...</span>}
+			fallback={
+				<span className="text-3xl font-serif font-bold">
+					Searching Inspiration...
+				</span>
+			}
 		>
 			{(quote) => (
 				<blockquote className="w-full max-w-2xl max-h-3xl px-6">
