@@ -4,11 +4,12 @@ import {
 	BarChart3Icon,
 	BookOpenIcon,
 	CalendarIcon,
-	TagIcon,
 	UsersIcon,
 } from "@/components/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getAllQuotes } from "@/server-fns/quote";
+
+type Quote = Awaited<ReturnType<typeof getAllQuotes>>[number];
 
 export const Route = createFileRoute("/admin/_auth/dashboard")({
 	component: DashboardPage,
@@ -21,24 +22,29 @@ export const Route = createFileRoute("/admin/_auth/dashboard")({
 });
 
 function DashboardPage() {
-	const data = Route.useLoaderData();
+	const quotes = Route.useLoaderData();
 
-	if (!data) {
+	if (!quotes || quotes.length === 0) {
 		return (
 			<div className="flex h-full items-center justify-center px-10 py-8">
 				<div className="max-w-md rounded-lg border border-border bg-card p-8 text-center text-card-foreground">
 					<BarChart3Icon className="mx-auto h-10 w-10 text-muted-foreground" />
 					<h2 className="mt-4 text-lg font-semibold text-foreground">
-						Stats aren't available yet
+						No quotes yet
 					</h2>
 					<p className="mt-2 text-sm text-muted-foreground">
-						Stats are computed by a weekly cron job. They'll appear here after
-						the next run.
+						Add your first quote from the Quotes page to see stats here.
 					</p>
 				</div>
 			</div>
 		);
 	}
+
+	const { totalQuotes, authors, lastUpdated } = countStats(quotes);
+
+	const topAuthors = [...authors.entries()]
+		.sort((a, b) => b[1] - a[1])
+		.slice(0, 5);
 
 	return (
 		<div className="space-y-6 px-10 py-8">
@@ -55,12 +61,76 @@ function DashboardPage() {
 					<CalendarIcon className="h-4 w-4 text-muted-foreground" />
 					<div>
 						<p className="text-xs text-muted-foreground">Last updated</p>
-						<p className="text-sm font-medium text-foreground"></p>
+						<p className="text-sm font-medium text-foreground">
+							{lastUpdated ? formatDate(lastUpdated) : "—"}
+						</p>
 					</div>
 				</div>
 			</div>
+
+			<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+				<StatCard
+					icon={BookOpenIcon}
+					label="Total Quotes"
+					value={totalQuotes}
+				/>
+				<StatCard icon={UsersIcon} label="Authors" value={authors.size} />
+			</div>
+
+			<div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
+				<h2 className="text-sm font-semibold text-foreground">Top Authors</h2>
+				{topAuthors.length === 0 ? (
+					<p className="mt-4 text-sm text-muted-foreground">No authors yet</p>
+				) : (
+					<ul className="mt-4 space-y-3">
+						{topAuthors.map(([author, count]) => (
+							<li
+								key={author}
+								className="flex items-center justify-between gap-4"
+							>
+								<span className="truncate text-sm text-foreground">
+									{author}
+								</span>
+								<span className="shrink-0 text-sm font-medium text-muted-foreground">
+									{count}
+								</span>
+							</li>
+						))}
+					</ul>
+				)}
+			</div>
 		</div>
 	);
+}
+
+function countStats(quotes: Quote[]) {
+	const authors = new Map<string, number>();
+	let lastUpdated = "";
+
+	for (const quote of quotes) {
+		const author = quote.title.trim();
+		if (author) {
+			authors.set(author, (authors.get(author) ?? 0) + 1);
+		}
+
+		if (quote.createdAt > lastUpdated) {
+			lastUpdated = quote.createdAt;
+		}
+	}
+
+	return {
+		totalQuotes: quotes.length,
+		authors,
+		lastUpdated,
+	};
+}
+
+function formatDate(date: string) {
+	return new Date(`${date.replace(" ", "T")}Z`).toLocaleDateString("en-US", {
+		month: "short",
+		day: "numeric",
+		year: "numeric",
+	});
 }
 
 function StatCard({
@@ -86,20 +156,8 @@ function StatCard({
 }
 
 function DashboardSkeleton() {
-	const statCards = [
-		"total-quotes",
-		"categories",
-		"authors",
-		"quotes-with-tags",
-	];
-	const authorRows = [
-		"author-1",
-		"author-2",
-		"author-3",
-		"author-4",
-		"author-5",
-	];
-	const categoryRows = ["category-1", "category-2", "category-3"];
+	const statCards = ["total-quotes", "authors"];
+	const rows = ["row-1", "row-2", "row-3", "row-4", "row-5"];
 
 	return (
 		<div className="space-y-6 px-10 py-8">
@@ -111,7 +169,7 @@ function DashboardSkeleton() {
 				<Skeleton className="h-12 w-36" />
 			</div>
 
-			<div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+			<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
 				{statCards.map((key) => (
 					<div
 						key={key}
@@ -124,32 +182,11 @@ function DashboardSkeleton() {
 				))}
 			</div>
 
-			<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-				<div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-					<Skeleton className="h-5 w-32" />
-					<div className="mt-4 space-y-2">
-						<Skeleton className="h-11 w-full" />
-						<Skeleton className="h-11 w-full" />
-					</div>
-				</div>
-				<div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-					<Skeleton className="h-5 w-24" />
-					<div className="mt-4 space-y-3">
-						{authorRows.map((key) => (
-							<Skeleton key={key} className="h-4 w-full" />
-						))}
-					</div>
-				</div>
-			</div>
-
 			<div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-				<Skeleton className="h-5 w-40" />
-				<div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-					{categoryRows.map((key) => (
-						<div key={key} className="rounded-lg bg-muted/50 p-4">
-							<Skeleton className="h-4 w-32" />
-							<Skeleton className="mt-3 h-2 w-full" />
-						</div>
+				<Skeleton className="h-5 w-32" />
+				<div className="mt-4 space-y-3">
+					{rows.map((row) => (
+						<Skeleton key={row} className="h-4 w-full" />
 					))}
 				</div>
 			</div>

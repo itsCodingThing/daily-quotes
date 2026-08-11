@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
+import { z } from "zod";
 import { db } from "@/db/db";
 import { quotes } from "@/db/schema";
 
@@ -15,3 +16,42 @@ export const getAllQuotes = createServerFn({ method: "GET" }).handler(
 		return db.select().from(quotes);
 	},
 );
+
+export const getQuoteById = createServerFn({ method: "GET" })
+	.validator((id: string) => id)
+	.handler(async ({ data }) => {
+		const rows = await db
+			.select()
+			.from(quotes)
+			.where(eq(quotes.id, data))
+			.limit(1);
+		return rows[0];
+	});
+
+const UpdateQuoteSchema = z.object({
+	id: z.string().min(1),
+	title: z.string().min(1),
+	content: z.string().min(1),
+	tags: z.string().optional(),
+});
+
+export const updateQuote = createServerFn({ method: "POST" })
+	.validator((input) => UpdateQuoteSchema.parse(input))
+	.handler(async ({ data }) => {
+		await db
+			.update(quotes)
+			.set({
+				title: data.title,
+				content: data.content,
+				tags: data.tags ?? "",
+			})
+			.where(eq(quotes.id, data.id));
+		return { success: true };
+	});
+
+export const deleteQuote = createServerFn({ method: "POST" })
+	.validator((id: string) => id)
+	.handler(async ({ data }) => {
+		await db.delete(quotes).where(eq(quotes.id, data));
+		return { success: true };
+	});

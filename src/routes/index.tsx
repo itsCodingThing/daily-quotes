@@ -1,4 +1,5 @@
 import { Await, createFileRoute } from "@tanstack/react-router";
+import { GitHubButton } from "@/components/github-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getRandomQuote } from "@/server-fns/quote";
 
@@ -20,6 +21,7 @@ function App() {
 				alt="logo"
 			/>
 			<ThemeToggle className="fixed right-4 top-4 z-50" />
+			<GitHubButton />
 			<div className="flex flex-1 items-center justify-center">
 				<QuoteCard />
 			</div>

@@ -14,6 +14,7 @@ export {
 	MenuIcon,
 	MoonIcon,
 	PlusIcon,
+	SearchIcon,
 	SunIcon,
 	TagIcon,
 	Trash2Icon,
