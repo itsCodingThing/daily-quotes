@@ -9,6 +9,9 @@ import {
 
 export const Route = createFileRoute("/admin/_auth/quotes/add")({
 	component: AddQuotePage,
+	pendingComponent: () => {
+		<span className="text-4xl">loading</span>;
+	},
 });
 
 const inputClasses =

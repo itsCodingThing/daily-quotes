@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import CollapsibleSidebar from "@/components/collapsible-sidebar";
+import { Toaster } from "@/components/ui/sonner";
 import { getSession } from "@/server-fns/auth";
 
 export const Route = createFileRoute("/admin/_auth")({
@@ -34,6 +35,7 @@ function AdminLayout() {
 						<Outlet />
 					</div>
 				</main>
+				<Toaster />
 			</div>
 		</div>
 	);

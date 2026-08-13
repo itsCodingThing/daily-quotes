@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useState } from "react";
 import { LockIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -12,8 +12,17 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/better-auth";
+import { getSession } from "@/server-fns/auth";
 
 export const Route = createFileRoute("/admin/login")({
+	beforeLoad: async () => {
+		const session = await getSession();
+		if (session) {
+			throw redirect({ to: "/admin/dashboard" });
+		}
+
+		return {};
+	},
 	component: LoginPage,
 });
 
@@ -22,7 +31,7 @@ function LoginPage() {
 	const mutation = useMutation({
 		mutationFn: (data: FormData) =>
 			authClient().signIn.email({
-				email: (data.get("email") ?? "bia@gmail.com") as string,
+				email: (data.get("email") ?? "") as string,
 				password: (data.get("password") ?? "") as string,
 			}),
 		onSuccess: () => {
@@ -48,7 +57,6 @@ function LoginPage() {
 				<form
 					onSubmit={(e) => {
 						e.preventDefault();
-
 						mutation.mutate(new FormData(e.currentTarget));
 					}}
 				>

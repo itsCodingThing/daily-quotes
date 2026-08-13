@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { toast } from "sonner";
 import { z } from "zod";
 import {
 	Dialog,
@@ -39,6 +40,7 @@ function EditQuotePage() {
 		mutationFn: () =>
 			updateQuote({ data: { id: quote.id, content, title: author, tags } }),
 		onSuccess: () => {
+			toast("updated quote successfully");
 			navigate({ to: "/admin/quotes" });
 		},
 	});
