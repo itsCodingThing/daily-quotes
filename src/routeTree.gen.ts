@@ -14,6 +14,7 @@ import { Route as AdminAuthRouteRouteImport } from './routes/admin/_auth/route'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminAuthDashboardRouteImport } from './routes/admin/_auth/dashboard'
 import { Route as AdminAuthQuotesRouteImport } from './routes/admin/_auth/quotes'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AdminAuthQuotesAddRouteImport } from './routes/admin/_auth/quotes.add'
 import { Route as AdminAuthQuotesQuoteIdEditRouteImport } from './routes/admin/_auth/quotes.$quoteId.edit'
 
@@ -42,6 +43,11 @@ const AdminAuthQuotesRoute = AdminAuthQuotesRouteImport.update({
   path: '/quotes',
   getParentRoute: () => AdminAuthRouteRoute,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminAuthQuotesAddRoute = AdminAuthQuotesAddRouteImport.update({
   id: '/add',
   path: '/add',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/admin/dashboard': typeof AdminAuthDashboardRoute
   '/admin/quotes': typeof AdminAuthQuotesRouteWithChildren
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin/quotes/add': typeof AdminAuthQuotesAddRoute
   '/admin/quotes/$quoteId/edit': typeof AdminAuthQuotesQuoteIdEditRoute
 }
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/admin/dashboard': typeof AdminAuthDashboardRoute
   '/admin/quotes': typeof AdminAuthQuotesRouteWithChildren
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin/quotes/add': typeof AdminAuthQuotesAddRoute
   '/admin/quotes/$quoteId/edit': typeof AdminAuthQuotesQuoteIdEditRoute
 }
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/admin/login': typeof AdminLoginRoute
   '/admin/_auth/dashboard': typeof AdminAuthDashboardRoute
   '/admin/_auth/quotes': typeof AdminAuthQuotesRouteWithChildren
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin/_auth/quotes/add': typeof AdminAuthQuotesAddRoute
   '/admin/_auth/quotes/$quoteId/edit': typeof AdminAuthQuotesQuoteIdEditRoute
 }
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/dashboard'
     | '/admin/quotes'
+    | '/api/auth/$'
     | '/admin/quotes/add'
     | '/admin/quotes/$quoteId/edit'
   fileRoutesByTo: FileRoutesByTo
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/dashboard'
     | '/admin/quotes'
+    | '/api/auth/$'
     | '/admin/quotes/add'
     | '/admin/quotes/$quoteId/edit'
   id:
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/_auth/dashboard'
     | '/admin/_auth/quotes'
+    | '/api/auth/$'
     | '/admin/_auth/quotes/add'
     | '/admin/_auth/quotes/$quoteId/edit'
   fileRoutesById: FileRoutesById
@@ -116,6 +128,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminAuthRouteRoute: typeof AdminAuthRouteRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -154,6 +167,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/quotes'
       preLoaderRoute: typeof AdminAuthQuotesRouteImport
       parentRoute: typeof AdminAuthRouteRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/_auth/quotes/add': {
       id: '/admin/_auth/quotes/add'
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminAuthRouteRoute: AdminAuthRouteRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

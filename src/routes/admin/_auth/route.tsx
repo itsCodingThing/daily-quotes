@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import CollapsibleSidebar from "@/components/collapsible-sidebar";
-import { verify } from "@/server-fns/auth";
+import { getSession } from "@/server-fns/auth";
 
 export const Route = createFileRoute("/admin/_auth")({
 	head: () => ({
@@ -13,12 +13,12 @@ export const Route = createFileRoute("/admin/_auth")({
 		],
 	}),
 	beforeLoad: async () => {
-		try {
-			await verify();
-			return {};
-		} catch {
+		const session = await getSession();
+		if (!session) {
 			throw redirect({ to: "/admin/login" });
 		}
+
+		return { user: session.user };
 	},
 
 	component: AdminLayout,

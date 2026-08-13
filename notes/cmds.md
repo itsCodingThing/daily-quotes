@@ -18,6 +18,10 @@
 
 - `bun --bun run tsr:gen` — `tsr generate`, regenerates `src/routeTree.gen.ts` after route changes. Don't edit that file by hand.
 
+## Better-Auth
+
+- `bunx auth@latest generate --config=src/lib/better-auth.ts --output=src/db/auth.ts` generates `src/auth.ts` after changes in auth config. Don't edit that file by hand.
+
 ## Shadcn
 
 - Add components with `bunx shadcn@latest add <name>` (`.cursorrules`/README say `pnpm dlx`, but the package manager is Bun).

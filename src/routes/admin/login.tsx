@@ -11,7 +11,7 @@ import {
 	FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { login } from "@/server-fns/auth";
+import { authClient } from "@/lib/better-auth";
 
 export const Route = createFileRoute("/admin/login")({
 	component: LoginPage,
@@ -20,11 +20,16 @@ export const Route = createFileRoute("/admin/login")({
 function LoginPage() {
 	const navigate = Route.useNavigate();
 	const mutation = useMutation({
-		mutationFn: (data: FormData) => login({ data }),
-		onSuccess: (res) => {
-			if (res.success) {
-				navigate({ to: "/admin/dashboard" });
-			}
+		mutationFn: (data: FormData) =>
+			authClient().signIn.email({
+				email: (data.get("email") ?? "bia@gmail.com") as string,
+				password: (data.get("password") ?? "") as string,
+			}),
+		onSuccess: () => {
+			navigate({ to: "/admin/dashboard" });
+		},
+		onError: (error) => {
+			console.log(error);
 		},
 	});
 	const [showPassword, setShowPassword] = useState(false);
@@ -50,6 +55,22 @@ function LoginPage() {
 					<FieldGroup>
 						<Field>
 							<FieldLabel
+								htmlFor="email"
+								className="text-sm font-medium text-foreground"
+							>
+								Email
+							</FieldLabel>
+							<Input
+								required
+								id="email"
+								type="text"
+								name="email"
+								placeholder="Enter admin email"
+								autoComplete="current-email"
+							/>
+						</Field>
+						<Field>
+							<FieldLabel
 								htmlFor="password"
 								className="text-sm font-medium text-foreground"
 							>
@@ -63,7 +84,9 @@ function LoginPage() {
 								placeholder="Enter admin password"
 								autoComplete="current-password"
 							/>
-							{mutation.isError && <FieldError>invalid password</FieldError>}
+							{mutation.isError && (
+								<FieldError>{mutation.error.message}</FieldError>
+							)}
 						</Field>
 						<Field orientation="horizontal">
 							<Checkbox

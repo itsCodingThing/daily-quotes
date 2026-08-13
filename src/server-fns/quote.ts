@@ -2,7 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db/db";
-import { quotes } from "@/db/schema";
+import { quotes } from "@/db/schema/quotes";
+import { ensureSession } from "./auth";
 
 export const getRandomQuote = createServerFn({ method: "GET" }).handler(
 	async () => {
@@ -11,13 +12,14 @@ export const getRandomQuote = createServerFn({ method: "GET" }).handler(
 	},
 );
 
-export const getAllQuotes = createServerFn({ method: "GET" }).handler(
-	async () => {
+export const getAllQuotes = createServerFn({ method: "GET" })
+	.middleware([ensureSession])
+	.handler(async () => {
 		return db.select().from(quotes);
-	},
-);
+	});
 
 export const getQuoteById = createServerFn({ method: "GET" })
+	.middleware([ensureSession])
 	.validator((id: string) => id)
 	.handler(async ({ data }) => {
 		const rows = await db
@@ -36,6 +38,7 @@ const UpdateQuoteSchema = z.object({
 });
 
 export const updateQuote = createServerFn({ method: "POST" })
+	.middleware([ensureSession])
 	.validator((input) => UpdateQuoteSchema.parse(input))
 	.handler(async ({ data }) => {
 		await db
@@ -50,6 +53,7 @@ export const updateQuote = createServerFn({ method: "POST" })
 	});
 
 export const deleteQuote = createServerFn({ method: "POST" })
+	.middleware([ensureSession])
 	.validator((id: string) => id)
 	.handler(async ({ data }) => {
 		await db.delete(quotes).where(eq(quotes.id, data));

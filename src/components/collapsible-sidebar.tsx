@@ -9,8 +9,8 @@ import {
 	XIcon,
 } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { authClient } from "@/lib/better-auth";
 import { cn } from "@/lib/utils";
-import { logout } from "@/server-fns/auth";
 
 const links = [
 	{
@@ -130,8 +130,7 @@ export default function CollapsibleSidebar() {
 					)}
 					title={isCollapsed ? "Logout" : ""}
 					onClick={async () => {
-						await logout();
-						navigate({ to: "/admin/login" });
+						await authClient().signOut();
 					}}
 				>
 					<LogOutIcon className="w-4 h-4 shrink-0" />

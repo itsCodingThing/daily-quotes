@@ -9,13 +9,19 @@ import { defineConfig } from "vite";
 const config = defineConfig({
 	resolve: { tsconfigPaths: true },
 	plugins: [
+		cloudflare({ viteEnvironment: { name: "ssr" } }),
 		devtools(),
 		tailwindcss(),
 		tanstackStart(),
 		viteReact(),
 		babel({ presets: [reactCompilerPreset()] }),
-		cloudflare({ viteEnvironment: { name: "ssr" } }),
 	],
+	build: {
+		rolldownOptions: {
+			// Tells Rolldown to treat this import as an external runtime dependency
+			external: ["cloudflare:workers"],
+		},
+	},
 });
 
 export default config;

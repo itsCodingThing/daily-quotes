@@ -8,8 +8,8 @@
 ## Migrations
 
 - Generate a migration: `bunx drizzle-kit generate`
-- Apply to remote DB: `bunx drizzle-kit migrate`
-- Apply to local DB: `wrangler d1 execute db1 --local --file=<migration.sql>`
+- Apply to remote DB: `bunx drizzle-kit migrate` or `bunx wrangler d1 migrations apply <database_name> --remote`
+- Apply to local DB: `bunx wrangler d1 migrations apply <database_name> --local`
 - Needs `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_DATABASE_ID`, `CLOUDFLARE_D1_TOKEN` in the environment (see `notes/env.md`).
 
 ## Import / export

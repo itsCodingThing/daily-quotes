@@ -8,7 +8,7 @@
       "@/*": ["./src/*"],
     },
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["vite/client"],
+    "types": ["vite/client", "./worker-configuration.d.ts","node", "react", "react-dom", "uuid"],
     "resolveJsonModule": true,
 
     /* Bundler mode */
