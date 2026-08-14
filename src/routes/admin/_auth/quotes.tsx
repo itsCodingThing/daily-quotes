@@ -131,11 +131,12 @@ function FilteredResults(props: FilteredResultsProps) {
 	});
 
 	const filteredQuotes = props.search
-		? props.quotes.filter(
-				(quote) =>
+		? props.quotes.filter((quote) => {
+				return (
 					quote.title.toLowerCase().includes(props.search) ||
-					quote.content.toLowerCase().includes(props.search),
-			)
+					quote.content.toLowerCase().includes(props.search)
+				);
+			})
 		: props.quotes;
 
 	if (!filteredQuotes.length) {
@@ -145,6 +146,7 @@ function FilteredResults(props: FilteredResultsProps) {
 			</td>
 		</tr>;
 	}
+
 	return filteredQuotes.map((quote) => (
 		<tr key={quote.id} className="border-b border-border hover:bg-muted/50">
 			<td className="p-4">

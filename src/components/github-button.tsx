@@ -1,24 +1,12 @@
-import { cn } from "@/lib/utils";
-import { version } from "../../package.json";
+import { Button } from "./ui/button";
 
 const REPO_URL = "https://github.com/itsCodingThing/daily-quotes";
 
-export function GitHubButton({ className }: { className?: string }) {
+export function GitHubButton() {
 	return (
-		<a
-			href={REPO_URL}
-			target="_blank"
-			rel="noopener noreferrer"
-			aria-label={`View daily-quotes v${version} source on GitHub`}
-			title={`daily-quotes v${version}`}
-			className={cn(
-				"fixed right-14 top-4 z-50 flex h-9 items-center gap-1.5 rounded-md border border-border bg-card px-3 text-sm font-medium text-muted-foreground shadow-xs transition-colors hover:bg-muted hover:text-card-foreground",
-				className,
-			)}
-		>
+		<Button variant="outline" size="icon">
 			<GitHubIcon className="size-4 shrink-0" />
-			<span>v{version}</span>
-		</a>
+		</Button>
 	);
 }
 

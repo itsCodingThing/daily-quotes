@@ -14,9 +14,6 @@ export const Route = createFileRoute("/admin/_auth/quotes/add")({
 	},
 });
 
-const inputClasses =
-	"w-full px-4 py-3 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent transition-colors disabled:opacity-50 outline-none placeholder:text-muted-foreground";
-
 function AddQuotePage() {
 	const navigate = Route.useNavigate();
 
@@ -40,10 +37,10 @@ function AddQuotePage() {
 						<textarea
 							id="content"
 							name="content"
-							className={inputClasses}
 							rows={4}
 							placeholder="Enter the quote content"
 							required
+							className="w-full px-4 py-3 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent transition-colors disabled:opacity-50 outline-none placeholder:text-muted-foreground"
 						/>
 					</div>
 
@@ -58,9 +55,9 @@ function AddQuotePage() {
 							id="author"
 							name="author"
 							type="text"
-							className={inputClasses}
 							placeholder="Enter the author name"
 							required
+							className="w-full px-4 py-3 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent transition-colors disabled:opacity-50 outline-none placeholder:text-muted-foreground"
 						/>
 					</div>
 
@@ -75,8 +72,8 @@ function AddQuotePage() {
 							id="tags"
 							name="tags"
 							type="text"
-							className={inputClasses}
 							placeholder="motivational, success, life (optional)"
+							className="w-full px-4 py-3 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent transition-colors disabled:opacity-50 outline-none placeholder:text-muted-foreground"
 						/>
 					</div>
 
