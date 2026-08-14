@@ -14,7 +14,7 @@ const randomQuoteQuery = () => {
 	return queryOptions({
 		queryKey: ["random-quote"],
 		queryFn: async () => {
-			return getRandomQuote();
+			return await getRandomQuote();
 		},
 		refetchOnWindowFocus: false,
 		refetchInterval: false,
@@ -109,5 +109,9 @@ function QuoteCard({ ref }: { ref?: RefObject<HTMLDivElement | null> }) {
 		);
 	}
 
-	return <span className="text-3xl font-serif font-bold">Inspiration...</span>;
+	return (
+		<span className="text-3xl font-serif font-bold">
+			Lost in Inspiration...
+		</span>
+	);
 }
