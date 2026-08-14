@@ -1,4 +1,5 @@
-import { Await, createFileRoute } from "@tanstack/react-router";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
 import { toPng } from "html-to-image";
 import { type RefObject, useRef } from "react";
@@ -9,12 +10,21 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getRandomQuote } from "@/server-fns/quote";
 
+const randomQuoteQuery = () => {
+	return queryOptions({
+		queryKey: ["random-quote"],
+		queryFn: async () => {
+			return getRandomQuote();
+		},
+		refetchOnWindowFocus: false,
+		refetchInterval: false,
+	});
+};
+
 export const Route = createFileRoute("/")({
 	component: App,
-	loader: () => {
-		return {
-			deferredQuote: getRandomQuote(),
-		};
+	loader: ({ context }) => {
+		context.queryClient.prefetchQuery(randomQuoteQuery());
 	},
 });
 
@@ -68,35 +78,36 @@ function App() {
 }
 
 function QuoteCard({ ref }: { ref?: RefObject<HTMLDivElement | null> }) {
-	const { deferredQuote } = Route.useLoaderData();
+	const query = useSuspenseQuery(randomQuoteQuery());
 
-	return (
-		<Await
-			promise={deferredQuote}
-			fallback={
-				<span className="text-3xl font-serif font-bold">
-					Searching Inspiration...
-				</span>
-			}
-		>
-			{(quote) => (
-				<Card
-					ref={ref}
-					className="w-full max-w-2xl rounded-2xl border border-border bg-card shadow-sm"
-				>
-					<CardContent>
-						<p className="font-serif text-3xl text-foreground">
-							{quote.content}
-						</p>
-						<cite className="mt-8 block text-base font-medium not-italic text-muted-foreground">
-							&mdash; {quote.title}
-						</cite>
-						<div className="mt-10 text-center border-t border-border pt-5 text-sm text-muted-foreground">
-							created by itsCodingThing
-						</div>
-					</CardContent>
-				</Card>
-			)}
-		</Await>
-	);
+	if (query.isPending) {
+		return (
+			<span className="text-3xl font-serif font-bold">
+				Searching Inspiration...
+			</span>
+		);
+	}
+
+	if (query.isSuccess) {
+		return (
+			<Card
+				ref={ref}
+				className="w-full max-w-2xl rounded-2xl border border-border bg-card shadow-sm"
+			>
+				<CardContent>
+					<p className="font-serif text-center text-3xl text-foreground">
+						{query.data.content}
+					</p>
+					<cite className="mt-8 block text-base font-medium not-italic text-muted-foreground">
+						&mdash; {query.data.title}
+					</cite>
+					<div className="mt-10 text-center border-t border-border pt-5 text-sm text-muted-foreground">
+						created by itsCodingThing
+					</div>
+				</CardContent>
+			</Card>
+		);
+	}
+
+	return <span className="text-3xl font-serif font-bold">Inspiration...</span>;
 }
