@@ -1,0 +1,6 @@
+PRAGMA defer_foreign_keys=TRUE;
+INSERT INTO "user" ("id","name","email","email_verified","image","created_at","updated_at") VALUES('1v52gVSC3lFjneTeu5PRRC2NMAOxkE9i','Henderson Larson','admin0@email.com',0,NULL,1795878670987,1795878670987);
+INSERT INTO "user" ("id","name","email","email_verified","image","created_at","updated_at") VALUES('4BOV1kDhIDYhwk5qJ2NQfpNcK65QjlaE','Ron Fahey DDS','admin1@email.com',0,NULL,1795878671173,1795878671173);
+INSERT INTO "user" ("id","name","email","email_verified","image","created_at","updated_at") VALUES('n9rCIw4BJS0rNPRW7WCMEhxQjUiZ3lxW','Mr. Keshawn Graham','admin2@email.com',0,NULL,1795878671290,1795878671290);
+INSERT INTO "user" ("id","name","email","email_verified","image","created_at","updated_at") VALUES('IpRefCZHd04SpKSAj76MIYBNxaIKWdfy','Ashlee Bartoletti','admin3@email.com',0,NULL,1795878671412,1795878671412);
+INSERT INTO "user" ("id","name","email","email_verified","image","created_at","updated_at") VALUES('utGNKKrzX8RsD0PyWLSqGb7HWSj5ooCL','Jules Walsh','admin4@email.com',0,NULL,1795878671627,1795878671627);
