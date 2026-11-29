@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { PlusIcon, SearchIcon, UsersIcon } from "@/components/icons";
 import { Input } from "@/components/ui/input";
 import { getAllUsers } from "@/server-fns/user";
@@ -29,7 +29,7 @@ function RouteComponent() {
 				</div>
 
 				<a
-					href="/admin/quotes/add"
+					href="/admin/users/add"
 					className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-2 px-4 rounded-lg transition-colors flex items-center"
 				>
 					<PlusIcon className="w-4 h-4 mr-2" />
@@ -117,6 +117,8 @@ function RouteComponent() {
 					</table>
 				</div>
 			</div>
+
+			<Outlet />
 		</div>
 	);
 }
