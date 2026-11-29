@@ -1,7 +1,5 @@
 import { Button } from "./ui/button";
 
-const REPO_URL = "https://github.com/itsCodingThing/daily-quotes";
-
 export function GitHubButton() {
 	return (
 		<Button variant="outline" size="icon">

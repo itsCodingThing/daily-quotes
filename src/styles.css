@@ -173,6 +173,11 @@
     background: var(--scrollbar-track);
   }
 
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
   a {
     color: inherit;
     text-decoration: underline;
