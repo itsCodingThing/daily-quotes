@@ -5,10 +5,9 @@ import {
 	BookOpenIcon,
 	LogOutIcon,
 	MenuIcon,
-	TagIcon,
+	UsersIcon,
 	XIcon,
 } from "@/components/icons";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { authClient } from "@/lib/better-auth";
 import { cn } from "@/lib/utils";
 
@@ -24,9 +23,9 @@ const links = [
 		icon: <BookOpenIcon className="w-4 h-4 shrink-0" />,
 	},
 	{
-		name: "Categories",
-		url: "/admin/categories",
-		icon: <TagIcon className="w-4 h-4 shrink-0" />,
+		name: "Users",
+		url: "/admin/users",
+		icon: <UsersIcon className="w-4 h-4 shrink-0" />,
 	},
 ];
 
@@ -115,12 +114,6 @@ export default function CollapsibleSidebar() {
 					isCollapsed ? "w-16" : "w-64",
 				)}
 			>
-				<ThemeToggle
-					className={cn(
-						"w-full mb-2 bg-sidebar-accent text-sidebar-foreground border-sidebar-border hover:bg-sidebar-accent/70",
-						isCollapsed ? "flex justify-center px-3" : "px-4",
-					)}
-				/>
 				<button
 					type="submit"
 					className={cn(

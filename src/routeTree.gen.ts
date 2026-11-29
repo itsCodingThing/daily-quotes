@@ -14,6 +14,7 @@ import { Route as AdminAuthRouteRouteImport } from './routes/admin/_auth/route'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminAuthDashboardRouteImport } from './routes/admin/_auth/dashboard'
 import { Route as AdminAuthQuotesRouteImport } from './routes/admin/_auth/quotes'
+import { Route as AdminAuthUsersRouteImport } from './routes/admin/_auth/users'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AdminAuthQuotesAddRouteImport } from './routes/admin/_auth/quotes.add'
 import { Route as AdminAuthQuotesQuoteIdEditRouteImport } from './routes/admin/_auth/quotes.$quoteId.edit'
@@ -43,6 +44,11 @@ const AdminAuthQuotesRoute = AdminAuthQuotesRouteImport.update({
   path: '/quotes',
   getParentRoute: () => AdminAuthRouteRoute,
 } as any)
+const AdminAuthUsersRoute = AdminAuthUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminAuthRouteRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/admin/dashboard': typeof AdminAuthDashboardRoute
   '/admin/quotes': typeof AdminAuthQuotesRouteWithChildren
+  '/admin/users': typeof AdminAuthUsersRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin/quotes/add': typeof AdminAuthQuotesAddRoute
   '/admin/quotes/$quoteId/edit': typeof AdminAuthQuotesQuoteIdEditRoute
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/admin/dashboard': typeof AdminAuthDashboardRoute
   '/admin/quotes': typeof AdminAuthQuotesRouteWithChildren
+  '/admin/users': typeof AdminAuthUsersRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin/quotes/add': typeof AdminAuthQuotesAddRoute
   '/admin/quotes/$quoteId/edit': typeof AdminAuthQuotesQuoteIdEditRoute
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/admin/login': typeof AdminLoginRoute
   '/admin/_auth/dashboard': typeof AdminAuthDashboardRoute
   '/admin/_auth/quotes': typeof AdminAuthQuotesRouteWithChildren
+  '/admin/_auth/users': typeof AdminAuthUsersRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin/_auth/quotes/add': typeof AdminAuthQuotesAddRoute
   '/admin/_auth/quotes/$quoteId/edit': typeof AdminAuthQuotesQuoteIdEditRoute
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/dashboard'
     | '/admin/quotes'
+    | '/admin/users'
     | '/api/auth/$'
     | '/admin/quotes/add'
     | '/admin/quotes/$quoteId/edit'
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/dashboard'
     | '/admin/quotes'
+    | '/admin/users'
     | '/api/auth/$'
     | '/admin/quotes/add'
     | '/admin/quotes/$quoteId/edit'
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/_auth/dashboard'
     | '/admin/_auth/quotes'
+    | '/admin/_auth/users'
     | '/api/auth/$'
     | '/admin/_auth/quotes/add'
     | '/admin/_auth/quotes/$quoteId/edit'
@@ -168,6 +180,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAuthQuotesRouteImport
       parentRoute: typeof AdminAuthRouteRoute
     }
+    '/admin/_auth/users': {
+      id: '/admin/_auth/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminAuthUsersRouteImport
+      parentRoute: typeof AdminAuthRouteRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -209,11 +228,13 @@ const AdminAuthQuotesRouteWithChildren = AdminAuthQuotesRoute._addFileChildren(
 interface AdminAuthRouteRouteChildren {
   AdminAuthDashboardRoute: typeof AdminAuthDashboardRoute
   AdminAuthQuotesRoute: typeof AdminAuthQuotesRouteWithChildren
+  AdminAuthUsersRoute: typeof AdminAuthUsersRoute
 }
 
 const AdminAuthRouteRouteChildren: AdminAuthRouteRouteChildren = {
   AdminAuthDashboardRoute: AdminAuthDashboardRoute,
   AdminAuthQuotesRoute: AdminAuthQuotesRouteWithChildren,
+  AdminAuthUsersRoute: AdminAuthUsersRoute,
 }
 
 const AdminAuthRouteRouteWithChildren = AdminAuthRouteRoute._addFileChildren(

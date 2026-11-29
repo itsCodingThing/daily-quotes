@@ -5,7 +5,9 @@ import { drizzle } from "drizzle-orm/d1";
 import { getPlatformProxy } from "wrangler";
 import * as authSchema from "@/db/schema/auth";
 
-const proxy = await getPlatformProxy();
+// check wrangler docs
+const proxy = await getPlatformProxy<Env>();
+
 const db = drizzle(proxy.env.db1);
 const auth = betterAuth({
 	emailAndPassword: {
