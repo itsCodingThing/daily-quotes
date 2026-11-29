@@ -1,11 +1,6 @@
-import type { ClassValue } from "clsx";
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
 import { z } from "zod";
 
-export function cn(...inputs: ClassValue[]) {
-	return twMerge(clsx(inputs));
-}
+export { cn } from "cn";
 
 export function getRandomIntInclusive(min: number, max: number) {
 	if (max < min) {
